@@ -1,59 +1,43 @@
-export type ProjectCategory = 'all' | 'residential' | 'commercial' | 'turnkey' | 'renovation';
+export type ProjectCategory = 'all' | 'residential' | 'kitchen-wardrobe' | 'turnkey' | 'commercial';
 
 export interface Project {
   id: string;
+  slug: string;
   title: string;
   clientType: string;
-  category: ProjectCategory;
+  category: Exclude<ProjectCategory, 'all'>;
   location: string;
   carpetArea: string;
   duration: string;
   budgetBracket: string;
   completionDate: string;
-  image: string;
-  scopeSummary: string;
+  coverImage: string;
+  gallery: string[];
+  summary: string;
   highlights: string[];
+  materialsUsed: string[];
 }
 
-export type BOQTier = 'executive' | 'premium' | 'bespoke';
+export type TierKey = 'essentials' | 'complete' | 'atelier';
 
-export interface BOQItem {
+export interface BOQLineItem {
   id: string;
-  category: 'Civil & Structural' | 'Custom Joinery' | 'MEP & Lighting' | 'Finishes & Surfaces' | 'Hardware & Fittings';
+  category: 'Joinery' | 'Hardware' | 'Civil & Stone' | 'MEP & Lighting' | 'Surfaces';
   item: string;
   specification: string;
   brand: string;
   unit: string;
   quantity: number;
-  rates: {
-    executive: number;
-    premium: number;
-    bespoke: number;
-  };
+  rates: Record<TierKey, number>;
 }
 
-export interface AnatomyHotspot {
+export interface MaterialSpec {
   id: string;
   title: string;
-  x: number; // percentage from left
-  y: number; // percentage from top
-  shortDesc: string;
-  technicalSpec: string;
-  oemBrand: string;
-  failureRiskWithoutThis: string;
-  testingStandard: string;
-}
-
-export interface SiteLog {
-  id: string;
-  date: string;
-  time: string;
-  phase: string;
-  title: string;
-  details: string;
-  status: 'completed' | 'in-progress' | 'verified';
-  inspectorName: string;
-  laserCheckPassed: boolean;
+  subtitle: string;
+  brand: string;
+  standard: string;
+  whyItMatters: string;
 }
 
 export interface WarrantyRecord {
@@ -62,29 +46,41 @@ export interface WarrantyRecord {
   clientName: string;
   handoverDate: string;
   warrantyExpiry: string;
-  squareFeet: number;
+  carpetAreaSqFt: number;
   location: string;
-  status: 'Active & Inspected' | 'Annual Audit Pending' | 'Extended Support';
+  status: 'Active' | 'Inspection Scheduled';
   materialsCovered: string[];
-  lastInspectionDate: string;
 }
 
-export interface EstimatorState {
-  spaceType: string;
-  carpetArea: number;
-  possessionStatus: string;
-  finishTier: BOQTier;
-  inclusions: {
-    civilDemolition: boolean;
-    customJoinery: boolean;
-    mepRewiring: boolean;
-    falseCeilingLighting: boolean;
-    luxuryStonePainting: boolean;
-    smartAutomation: boolean;
-  };
-  contact: {
-    name: string;
-    phone: string;
-    city: string;
-  };
+export interface ShortlistItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  route: string;
+}
+
+export type LeadKind = 'consultation' | 'estimate' | 'warranty-claim' | 'contact';
+
+export interface LeadPayload {
+  kind: LeadKind;
+  name: string;
+  phone: string;
+  email?: string;
+  city: string;
+  propertyType?: string;
+  carpetAreaSqFt?: number;
+  preferredDate?: string;
+  estimatedRange?: string;
+  shortlistedTitles?: string[];
+  warrantySerial?: string;
+  notes?: string;
+}
+
+export interface LeadReceipt {
+  referenceId: string;
+  createdAt: string;
+  deliveredViaWebhook: boolean;
+  whatsappUrl: string;
+  payload: LeadPayload;
 }

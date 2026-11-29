@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
-import { Calendar, X, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, MessageSquare, X } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
+import { useShortlist } from '../context/useShortlist';
+import { submitLead, validateIndianPhone } from '../services/leads';
+import { LeadReceipt } from '../types';
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -7,238 +11,272 @@ interface ConsultationModalProps {
 }
 
 export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, onClose }) => {
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    location: '',
-    spaceType: '3BHK Penthouse / Residence',
-    carpetArea: '1800',
-    preferredDate: '',
-    notes: '',
-  });
+  const { items } = useShortlist();
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [city, setCity] = useState(SITE_CONFIG.serviceCities[0]);
+  const [propertyType, setPropertyType] = useState('3 BHK Residence');
+  const [carpetArea, setCarpetArea] = useState('1400');
+  const [preferredDate, setPreferredDate] = useState('');
+  const [notes, setNotes] = useState('');
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [receipt, setReceipt] = useState<LeadReceipt | null>(null);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleClose = () => {
+    setError('');
+    setReceipt(null);
+    onClose();
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      onClose();
-    }, 4500);
+    setError('');
+
+    if (name.trim().length < 2) {
+      setError('Please enter your full name.');
+      return;
+    }
+    if (!validateIndianPhone(phone)) {
+      setError('Please enter a valid 10-digit Indian mobile number.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const result = await submitLead({
+        kind: 'consultation',
+        name: name.trim(),
+        phone: phone.trim(),
+        city,
+        propertyType,
+        carpetAreaSqFt: Number(carpetArea) || undefined,
+        preferredDate: preferredDate || undefined,
+        shortlistedTitles: items.map((i) => i.title),
+        notes: notes.trim() || undefined,
+      });
+      setReceipt(result);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-backdrop" onClick={handleClose} role="dialog" aria-modal="true" aria-labelledby="consult-modal-title">
       <div
-        className="card-luxury"
+        className="panel"
         onClick={(e) => e.stopPropagation()}
         style={{
-          maxWidth: '580px',
           width: '100%',
-          borderRadius: '24px',
-          padding: '36px',
-          position: 'relative',
-          maxHeight: '92vh',
+          maxWidth: '540px',
+          maxHeight: '90vh',
           overflowY: 'auto',
-          borderTop: '3px solid var(--color-gold)',
-          boxShadow: 'var(--shadow-elevation)',
+          padding: '32px',
+          position: 'relative',
+          boxShadow: 'var(--shadow-modal)',
         }}
       >
         <button
-          onClick={onClose}
+          type="button"
+          onClick={handleClose}
+          aria-label="Close consultation modal"
           style={{
             position: 'absolute',
             top: '18px',
             right: '18px',
-            width: '36px',
-            height: '36px',
+            width: '34px',
+            height: '34px',
             borderRadius: '50%',
-            background: 'var(--bg-secondary)',
             border: '1px solid var(--border-light)',
+            background: 'var(--bg-primary)',
             color: 'var(--text-secondary)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
           }}
-          aria-label="Close modal"
         >
-          <X size={18} />
+          <X size={16} />
         </button>
 
-        {!submitted ? (
+        {!receipt ? (
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '12px' }}>
+            <span className="eyebrow">Design Consultation</span>
+            <h2 id="consult-modal-title" className="heading-md" style={{ marginTop: '8px' }}>
+              Book a Site Visit or Studio Brief
+            </h2>
+            <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginTop: '6px', marginBottom: '22px' }}>
+              Includes floor-plan review, material discussion, and an indicative itemized budget.
+            </p>
+
+            {items.length > 0 && (
               <div
                 style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: '14px',
-                  background: '#0B1F3A',
-                  border: '1.5px solid var(--color-gold)',
-                  color: 'var(--color-gold-light)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
+                  background: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-light)',
+                  borderRadius: '10px',
+                  padding: '10px 14px',
+                  fontSize: '12.5px',
+                  color: 'var(--color-navy)',
+                  marginBottom: '18px',
                 }}
               >
-                <Calendar size={20} />
+                Attaching <strong>{items.length} saved project reference{items.length > 1 ? 's' : ''}</strong> to your brief.
               </div>
-              <div>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '28px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.1 }}>
-                  Book Site Consultation
-                </h3>
-                <p style={{ fontSize: '12.5px', color: 'var(--color-teal-dark)', fontWeight: 600, marginTop: '2px' }}>
-                  On-site engineering inspection with 3D laser level assessment
-                </p>
-              </div>
-            </div>
-
-            <div
-              style={{
-                background: 'var(--color-teal-tint)',
-                border: '1px solid var(--border-teal)',
-                borderRadius: '12px',
-                padding: '12px 16px',
-                margin: '16px 0 22px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                fontSize: '12.5px',
-                color: 'var(--text-primary)',
-                fontWeight: 500,
-              }}
-            >
-              <ShieldCheck size={18} color="var(--color-teal-dark)" style={{ flexShrink: 0 }} />
-              <span>Includes zero-obligation laser site survey & sample itemized BOQ.</span>
-            </div>
+            )}
 
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
-                  Full Name
-                </label>
+                <label className="field-label" htmlFor="modal-name">Full Name</label>
                 <input
+                  id="modal-name"
                   type="text"
+                  className="field-input"
+                  placeholder="e.g. Rohan Deshmukh"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   required
-                  placeholder="e.g. Vikramaditya Mehta"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="input-luxury"
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
+              <div className="grid-2" style={{ gap: '12px' }}>
                 <div>
-                  <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
-                    Phone / WhatsApp
-                  </label>
+                  <label className="field-label" htmlFor="modal-phone">Mobile / WhatsApp</label>
                   <input
+                    id="modal-phone"
                     type="tel"
+                    className="field-input"
+                    placeholder="+91 98201 XXXXX"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
                     required
-                    placeholder="+91 98200 XXXXX"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="input-luxury"
                   />
                 </div>
-
                 <div>
-                  <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
-                    Site Location / Neighborhood
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Worli / Bandra West"
-                    value={formData.location}
-                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    className="input-luxury"
-                  />
+                  <label className="field-label" htmlFor="modal-city">City</label>
+                  <select
+                    id="modal-city"
+                    className="field-input"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                  >
+                    {SITE_CONFIG.serviceCities.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                    <option value="Other">Other City</option>
+                  </select>
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
+              <div className="grid-2" style={{ gap: '12px' }}>
                 <div>
-                  <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
-                    Carpet Area (sq.ft)
-                  </label>
-                  <input
-                    type="number"
-                    placeholder="1800"
-                    value={formData.carpetArea}
-                    onChange={(e) => setFormData({ ...formData, carpetArea: e.target.value })}
-                    className="input-luxury"
-                  />
+                  <label className="field-label" htmlFor="modal-type">Property Type</label>
+                  <select
+                    id="modal-type"
+                    className="field-input"
+                    value={propertyType}
+                    onChange={(e) => setPropertyType(e.target.value)}
+                  >
+                    <option value="1 BHK / Studio">1 BHK / Studio</option>
+                    <option value="2 BHK Residence">2 BHK Residence</option>
+                    <option value="3 BHK Residence">3 BHK Residence</option>
+                    <option value="4 BHK / Penthouse">4 BHK / Penthouse</option>
+                    <option value="Independent Villa">Independent Villa</option>
+                    <option value="Modular Kitchen / Wardrobe Only">Modular Kitchen / Wardrobe Only</option>
+                  </select>
                 </div>
-
                 <div>
-                  <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
-                    Preferred Date
-                  </label>
+                  <label className="field-label" htmlFor="modal-area">Approx. Carpet Area (sq.ft)</label>
                   <input
-                    type="date"
-                    value={formData.preferredDate}
-                    onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                    className="input-luxury"
+                    id="modal-area"
+                    type="number"
+                    min={200}
+                    max={15000}
+                    className="field-input"
+                    value={carpetArea}
+                    onChange={(e) => setCarpetArea(e.target.value)}
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
-                  Specific Requirements
-                </label>
-                <textarea
-                  rows={2}
-                  placeholder="Need complete civil demolition, BWP joinery, and 45-day move-in..."
-                  value={formData.notes}
-                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="input-luxury"
-                  style={{ resize: 'none' }}
+                <label className="field-label" htmlFor="modal-date">Preferred Call / Visit Date (Optional)</label>
+                <input
+                  id="modal-date"
+                  type="date"
+                  className="field-input"
+                  value={preferredDate}
+                  onChange={(e) => setPreferredDate(e.target.value)}
                 />
               </div>
 
-              <button type="submit" className="btn-primary" style={{ padding: '14px', marginTop: '6px' }}>
-                Confirm Site Consultation
+              <div>
+                <label className="field-label" htmlFor="modal-notes">Requirements / Possession Timeline</label>
+                <textarea
+                  id="modal-notes"
+                  rows={2}
+                  className="field-input"
+                  placeholder="Share possession status, rooms to prioritize, or budget comfort..."
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                />
+              </div>
+
+              {error && <p className="field-error">{error}</p>}
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn btn-navy"
+                style={{ width: '100%', marginTop: '6px' }}
+              >
+                {submitting ? 'Submitting Request...' : 'Confirm Consultation Request'}
               </button>
             </form>
-
-            <div style={{ marginTop: '18px', textAlign: 'center', fontSize: '12px', color: 'var(--text-muted)' }}>
-              Or speak immediately with our Lead Site Contractor:{' '}
-              <a href="tel:+919820144820" style={{ color: 'var(--color-teal-dark)', textDecoration: 'none', fontWeight: 700 }}>
-                +91 98201 44820
-              </a>
-            </div>
           </div>
         ) : (
-          <div style={{ textAlign: 'center', padding: '30px 10px' }}>
+          <div style={{ textAlign: 'center', padding: '12px 4px' }}>
             <div
               style={{
-                width: '66px',
-                height: '66px',
+                width: '52px',
+                height: '52px',
                 borderRadius: '50%',
                 background: 'var(--color-teal-tint)',
-                border: '1.5px solid var(--color-teal)',
+                color: 'var(--color-teal-dark)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: 'var(--color-teal-dark)',
-                margin: '0 auto 18px',
+                margin: '0 auto 16px',
               }}
             >
-              <CheckCircle2 size={34} />
+              <CheckCircle2 size={26} />
             </div>
-
-            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '28px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>
-              Site Visit Confirmed!
-            </h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '14px', maxWidth: '430px', margin: '0 auto', lineHeight: 1.65 }}>
-              Thank you <b>{formData.name}</b>. Our Senior Project Engineer will arrive with our laser survey kit for your property at <b>{formData.location}</b>.
+            <h3 className="heading-md">Consultation Logged</h3>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--color-gold-dark)', marginTop: '6px' }}>
+              Reference: {receipt.referenceId}
             </p>
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginTop: '12px', lineHeight: 1.65 }}>
+              {receipt.deliveredViaWebhook
+                ? 'Your request has been sent to our design team. We will call you within one business day.'
+                : 'Your brief is saved with your reference ID. Send it directly on WhatsApp below for an immediate designer callback.'}
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '22px' }}>
+              <a
+                href={receipt.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-teal"
+              >
+                <MessageSquare size={16} />
+                <span>Send Brief on WhatsApp</span>
+              </a>
+              <button type="button" onClick={handleClose} className="btn btn-outline">
+                Done
+              </button>
+            </div>
           </div>
         )}
       </div>
