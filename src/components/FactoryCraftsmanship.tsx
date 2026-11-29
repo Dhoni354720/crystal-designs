@@ -2,10 +2,40 @@ import React from 'react';
 import { Factory, Cog, Wrench, ShieldCheck } from 'lucide-react';
 
 export const FactoryCraftsmanship: React.FC = () => {
+  const capabilities = [
+    {
+      icon: <Cog size={18} color="var(--color-teal-dark)" />,
+      title: '0.1mm CNC Tolerance & 32mm System Drilling',
+      desc: 'Every shelf pin hole and hinge cup is drilled by computerized multi-spindle boring rigs, ensuring 100% level alignment without unorganized chisel hacking.',
+      accent: 'var(--border-teal)',
+    },
+    {
+      icon: <Wrench size={18} color="var(--color-gold-dark)" />,
+      title: 'PUR Moisture-Curing Edge Banding (200°C)',
+      desc: 'Unlike manual contact adhesive which peels under air-conditioning humidity, our automated PUR technology creates an airtight, zero-glue-line moisture barrier.',
+      accent: 'var(--border-gold)',
+    },
+    {
+      icon: <ShieldCheck size={18} color="var(--color-teal-dark)" />,
+      title: 'Dry-Fit Pre-Assembly Before Site Dispatch',
+      desc: 'Every modular wardrobe and kitchen is fully assembled in our factory for QA inspection before flat-packing, reducing on-site noise and dust by 80%.',
+      accent: 'var(--border-teal)',
+    },
+  ];
+
   return (
-    <section id="facility" style={{ padding: '80px 0', background: 'var(--bg-surface)', position: 'relative', width: '100%' }}>
+    <section
+      id="facility"
+      style={{
+        padding: '88px 0',
+        background: 'var(--bg-secondary)',
+        borderTop: '1px solid var(--border-light)',
+        borderBottom: '1px solid var(--border-light)',
+        position: 'relative',
+        width: '100%',
+      }}
+    >
       <div className="container">
-        {/* Section Header */}
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
           <div className="section-badge">
             <Factory size={13} />
@@ -15,27 +45,25 @@ export const FactoryCraftsmanship: React.FC = () => {
             18,000 Sq.Ft German-Engineered Workshop
           </h2>
           <p className="section-subtitle" style={{ margin: '14px auto 0' }}>
-            We don't assemble wardrobes using hand saws in your living room. 90% of all carpentry is pre-fabricated on German Homag CNCs in our dust-controlled industrial facility.
+            We never build wardrobes using hand saws in your living room. 90% of all carpentry is pre-fabricated on German Homag CNCs in our dust-controlled industrial facility.
           </p>
         </div>
 
-        {/* 2-Column Showcase */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
             gap: '36px',
             alignItems: 'center',
           }}
         >
-          {/* Left: Facility Image */}
+          {/* Left: Facility Photo */}
           <div
+            className="card-luxury"
             style={{
               position: 'relative',
               borderRadius: '24px',
               overflow: 'hidden',
-              border: '1px solid rgba(0, 210, 196, 0.3)',
-              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.7), 0 0 25px rgba(0, 210, 196, 0.1)',
               aspectRatio: '16 / 10',
             }}
           >
@@ -45,40 +73,41 @@ export const FactoryCraftsmanship: React.FC = () => {
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
 
-            {/* Gradient badge overlay */}
             <div
               style={{
                 position: 'absolute',
-                bottom: '20px',
-                left: '20px',
-                right: '20px',
-                background: 'rgba(9, 12, 18, 0.9)',
+                bottom: '18px',
+                left: '18px',
+                right: '18px',
+                background: 'rgba(11, 31, 58, 0.88)',
                 backdropFilter: 'blur(14px)',
-                border: '1px solid rgba(0, 210, 196, 0.25)',
-                borderRadius: '12px',
-                padding: '16px 22px',
+                border: '1px solid rgba(201, 166, 107, 0.35)',
+                borderRadius: '14px',
+                padding: '15px 20px',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
+                gap: '12px',
+                flexWrap: 'wrap',
               }}
             >
               <div>
-                <div style={{ fontSize: '14px', fontWeight: 700, color: '#FFF' }}>
+                <div style={{ fontSize: '14px', fontWeight: 700, color: '#FAF7F2' }}>
                   Crystal Manufacturing Hub • Bhiwandi Industrial Zone
                 </div>
-                <div style={{ fontSize: '11px', color: 'var(--accent-cyan)', fontFamily: 'var(--font-mono)' }}>
+                <div style={{ fontSize: '11px', color: '#48D1CB', fontFamily: 'var(--font-mono)', marginTop: '2px' }}>
                   Homag Centateq CNC • Brandt PUR Edge-Bander
                 </div>
               </div>
               <div
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '11px',
-                  background: 'rgba(0, 210, 196, 0.15)',
-                  color: 'var(--accent-cyan)',
-                  border: '1px solid rgba(0, 210, 196, 0.3)',
+                  fontSize: '10.5px',
+                  background: 'rgba(43, 182, 176, 0.2)',
+                  color: '#48D1CB',
+                  border: '1px solid rgba(72, 209, 203, 0.4)',
                   padding: '4px 12px',
-                  borderRadius: '6px',
+                  borderRadius: '9999px',
                   fontWeight: 700,
                 }}
               >
@@ -87,84 +116,48 @@ export const FactoryCraftsmanship: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Technical Capability & Leadership Points */}
+          {/* Right: Capability Cards + Certified Partners */}
           <div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              <div
-                className="glass-card"
-                style={{
-                  padding: '22px',
-                  background: 'rgba(9, 12, 18, 0.75)',
-                  border: '1px solid rgba(0, 210, 196, 0.2)',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-                  <Cog size={18} color="var(--accent-cyan)" />
-                  <h4 style={{ fontSize: '16px', fontWeight: 600, color: '#FFF' }}>
-                    0.1mm CNC Tolerance & 32mm System Drilling
-                  </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              {capabilities.map((cap, idx) => (
+                <div
+                  key={idx}
+                  className="card-luxury"
+                  style={{
+                    padding: '22px 24px',
+                    borderLeft: `3px solid ${cap.accent === 'var(--border-gold)' ? 'var(--color-gold)' : 'var(--color-teal)'}`,
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+                    {cap.icon}
+                    <h4 style={{ fontSize: '15.5px', fontWeight: 700, color: 'var(--text-primary)' }}>
+                      {cap.title}
+                    </h4>
+                  </div>
+                  <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                    {cap.desc}
+                  </p>
                 </div>
-                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-                  Every shelf pin hole and hinge cup is drilled by computerized multi-spindle boring rigs, ensuring 100% level alignment without unorganized chisel hacking.
-                </p>
-              </div>
-
-              <div
-                className="glass-card"
-                style={{
-                  padding: '22px',
-                  background: 'rgba(9, 12, 18, 0.75)',
-                  border: '1px solid rgba(212, 175, 55, 0.2)',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-                  <Wrench size={18} color="var(--accent-gold)" />
-                  <h4 style={{ fontSize: '16px', fontWeight: 600, color: '#FFF' }}>
-                    PUR Moisture-Curing Edge Banding (200°C)
-                  </h4>
-                </div>
-                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-                  Unlike manual contact adhesive which peels under air-conditioning humidity, our automated PUR technology creates an airtight, zero-glue-line moisture barrier.
-                </p>
-              </div>
-
-              <div
-                className="glass-card"
-                style={{
-                  padding: '22px',
-                  background: 'rgba(9, 12, 18, 0.75)',
-                  border: '1px solid rgba(0, 210, 196, 0.2)',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-                  <ShieldCheck size={18} color="var(--accent-cyan)" />
-                  <h4 style={{ fontSize: '16px', fontWeight: 600, color: '#FFF' }}>
-                    Dry-Fit Pre-Assembly Before Site Dispatch
-                  </h4>
-                </div>
-                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-                  Every modular wardrobe and kitchen is fully assembled in our factory for QA inspection before flat-packing, reducing on-site noise and dust by 80%.
-                </p>
-              </div>
+              ))}
             </div>
 
-            {/* OEM Official Vendor Logos */}
-            <div style={{ marginTop: '28px' }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)', marginBottom: '12px' }}>
-                DIRECT OEM CERTIFIED PARTNERSHIPS:
+            <div style={{ marginTop: '26px' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--text-muted)', marginBottom: '12px', letterSpacing: '0.1em', fontWeight: 700 }}>
+                DIRECT OEM CERTIFIED PARTNERSHIPS
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {['CenturyPly IS:710', 'Hettich Germany', 'Hafele Architectural', 'Greenlam Laminates', 'Rehau Edge Systems', 'Asian Paints Royale'].map((partner, i) => (
                   <span
                     key={i}
                     style={{
-                      background: 'rgba(0, 210, 196, 0.06)',
-                      border: '1px solid rgba(0, 210, 196, 0.2)',
-                      padding: '6px 14px',
-                      borderRadius: '6px',
-                      fontSize: '12px',
+                      background: 'var(--bg-surface)',
+                      border: '1px solid var(--border-medium)',
+                      padding: '6px 13px',
+                      borderRadius: '9999px',
+                      fontSize: '11.5px',
                       fontFamily: 'var(--font-mono)',
-                      color: 'var(--accent-cyan)',
+                      fontWeight: 600,
+                      color: 'var(--text-primary)',
                     }}
                   >
                     {partner}

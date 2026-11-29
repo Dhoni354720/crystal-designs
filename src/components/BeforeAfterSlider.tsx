@@ -44,9 +44,8 @@ export const BeforeAfterSlider: React.FC = () => {
   }, [isDragging, handleMouseMove, handleMouseUp, handleTouchMove]);
 
   return (
-    <section id="transformation" style={{ padding: '80px 0', position: 'relative', width: '100%' }}>
+    <section id="transformation" style={{ padding: '88px 0', background: 'var(--bg-primary)', position: 'relative', width: '100%' }}>
       <div className="container">
-        {/* Section Header */}
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
           <div className="section-badge">
             <Wrench size={13} />
@@ -56,7 +55,7 @@ export const BeforeAfterSlider: React.FC = () => {
             Split-Screen Before vs. Handover
           </h2>
           <p className="section-subtitle" style={{ margin: '14px auto 0' }}>
-            We don't hide behind styled renderings. Drag the interactive divider to witness the true structural transformation from bare concrete slab to Italian-calibrated luxury handover.
+            We never hide behind styled 3D renders. Drag the architectural divider to inspect our true transformation from bare concrete slab to calibrated Italian luxury.
           </p>
         </div>
 
@@ -66,16 +65,16 @@ export const BeforeAfterSlider: React.FC = () => {
           className="slider-container"
           onMouseDown={() => setIsDragging(true)}
           onTouchStart={() => setIsDragging(true)}
-          style={{ cursor: isDragging ? 'ew-resize' : 'default' }}
+          style={{ cursor: isDragging ? 'ew-resize' : 'grab' }}
         >
-          {/* Base Layer: AFTER (Handover State) */}
+          {/* Base Layer: AFTER */}
           <img
             src="/images/after_luxury_penthouse.jpg"
             alt="Handover State - Luxury Penthouse Living Room"
             className="slider-img"
           />
 
-          {/* Top Layer: BEFORE (Raw Concrete Shell) clipped */}
+          {/* Top Layer: BEFORE */}
           <div
             className="slider-after-container"
             style={{ width: `${sliderPosition}%` }}
@@ -88,60 +87,61 @@ export const BeforeAfterSlider: React.FC = () => {
             />
           </div>
 
-          {/* Left Tag: Day 1 Raw State */}
+          {/* Left Tag */}
           <div
             style={{
               position: 'absolute',
               top: '20px',
               left: '20px',
               zIndex: 15,
-              background: 'rgba(9, 12, 18, 0.9)',
+              background: 'rgba(11, 31, 58, 0.88)',
               backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(239, 68, 68, 0.4)',
-              padding: '8px 16px',
+              border: '1px solid rgba(250, 247, 242, 0.25)',
+              padding: '7px 15px',
               borderRadius: '9999px',
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
               fontFamily: 'var(--font-mono)',
-              fontSize: '11px',
-              color: '#FF6B6B',
+              fontSize: '10.5px',
+              color: '#FAF7F2',
               letterSpacing: '0.1em',
               pointerEvents: 'none',
             }}
           >
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#FF6B6B' }} />
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#F87171' }} />
             RAW BARE SHELL (DAY 01)
           </div>
 
-          {/* Right Tag: Day 52 Handover State with Logo Cyan */}
+          {/* Right Tag */}
           <div
             style={{
               position: 'absolute',
               top: '20px',
               right: '20px',
               zIndex: 15,
-              background: 'rgba(9, 12, 18, 0.9)',
+              background: 'rgba(250, 247, 242, 0.94)',
               backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(0, 210, 196, 0.5)',
-              padding: '8px 16px',
+              border: '1px solid rgba(43, 182, 176, 0.45)',
+              padding: '7px 15px',
               borderRadius: '9999px',
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
               fontFamily: 'var(--font-mono)',
-              fontSize: '11px',
-              color: 'var(--accent-cyan)',
+              fontSize: '10.5px',
+              color: '#0B1F3A',
+              fontWeight: 700,
               letterSpacing: '0.1em',
               pointerEvents: 'none',
-              boxShadow: '0 0 20px rgba(0, 210, 196, 0.25)',
+              boxShadow: '0 6px 20px rgba(11, 31, 58, 0.16)',
             }}
           >
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--accent-cyan)' }} />
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#2BB6B0' }} />
             COMPLETED HANDOVER (DAY 52)
           </div>
 
-          {/* Center Draggable Line and Handle */}
+          {/* Draggable Line & Handle */}
           <div
             className="slider-handle"
             style={{ left: `${sliderPosition}%` }}
@@ -152,74 +152,59 @@ export const BeforeAfterSlider: React.FC = () => {
           </div>
         </div>
 
-        {/* Quick Position Jump Buttons & Percentage Readout */}
+        {/* Quick Position Jump Buttons & Readout */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            marginTop: '18px',
+            marginTop: '20px',
             flexWrap: 'wrap',
             gap: '12px',
           }}
         >
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-secondary)' }}>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)', letterSpacing: '0.08em' }}>
               QUICK VIEW:
             </span>
-            <button
-              onClick={() => setSliderPosition(100)}
-              style={{
-                background: sliderPosition === 100 ? 'rgba(0, 210, 196, 0.2)' : 'rgba(255,255,255,0.04)',
-                border: '1px solid',
-                borderColor: sliderPosition === 100 ? 'var(--accent-cyan)' : 'var(--border-light)',
-                color: sliderPosition === 100 ? 'var(--accent-cyan)' : 'var(--text-primary)',
-                padding: '6px 14px',
-                borderRadius: '8px',
-                fontSize: '12px',
-                cursor: 'pointer',
-              }}
-            >
-              100% Raw Site
-            </button>
-            <button
-              onClick={() => setSliderPosition(50)}
-              style={{
-                background: sliderPosition === 50 ? 'rgba(0, 210, 196, 0.2)' : 'rgba(255,255,255,0.04)',
-                border: '1px solid',
-                borderColor: sliderPosition === 50 ? 'var(--accent-cyan)' : 'var(--border-light)',
-                color: sliderPosition === 50 ? 'var(--accent-cyan)' : 'var(--text-primary)',
-                padding: '6px 14px',
-                borderRadius: '8px',
-                fontSize: '12px',
-                cursor: 'pointer',
-              }}
-            >
-              50 / 50 Split
-            </button>
-            <button
-              onClick={() => setSliderPosition(0)}
-              style={{
-                background: sliderPosition === 0 ? 'rgba(0, 210, 196, 0.2)' : 'rgba(255,255,255,0.04)',
-                border: '1px solid',
-                borderColor: sliderPosition === 0 ? 'var(--accent-cyan)' : 'var(--border-light)',
-                color: sliderPosition === 0 ? 'var(--accent-cyan)' : 'var(--text-primary)',
-                padding: '6px 14px',
-                borderRadius: '8px',
-                fontSize: '12px',
-                cursor: 'pointer',
-              }}
-            >
-              100% Handover
-            </button>
+            {[
+              { pos: 100, label: '100% Raw Site' },
+              { pos: 50, label: '50 / 50 Split' },
+              { pos: 0, label: '100% Handover' },
+            ].map((btn) => {
+              const active = Math.round(sliderPosition) === btn.pos;
+              return (
+                <button
+                  key={btn.pos}
+                  onClick={() => setSliderPosition(btn.pos)}
+                  style={{
+                    background: active ? 'var(--color-teal)' : 'var(--bg-surface)',
+                    border: '1px solid',
+                    borderColor: active ? 'var(--color-teal)' : 'var(--border-medium)',
+                    color: active ? '#FFFFFF' : 'var(--text-primary)',
+                    padding: '7px 15px',
+                    borderRadius: '9999px',
+                    fontSize: '12px',
+                    fontWeight: active ? 700 : 600,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                  }}
+                >
+                  {btn.label}
+                </button>
+              );
+            })}
           </div>
 
           <div
             style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '12px',
-              color: 'var(--accent-cyan)',
-              fontWeight: 600,
+              fontSize: '11.5px',
+              color: 'var(--color-teal-dark)',
+              fontWeight: 700,
+              background: 'var(--color-teal-tint)',
+              padding: '6px 14px',
+              borderRadius: '9999px',
             }}
           >
             SPLIT: {Math.round(sliderPosition)}% RAW / {100 - Math.round(sliderPosition)}% FINISHED
@@ -228,57 +213,57 @@ export const BeforeAfterSlider: React.FC = () => {
 
         {/* Project Audit Sheet Beneath Slider */}
         <div
-          className="glass-card"
+          className="card-luxury"
           style={{
             marginTop: '28px',
-            padding: '28px 36px',
+            padding: '28px 34px',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
             gap: '24px',
-            border: '1px solid rgba(0, 210, 196, 0.2)',
+            borderTop: '3px solid var(--color-gold)',
           }}
         >
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--text-muted)', letterSpacing: '0.1em' }}>
               PROJECT & LOCATION
             </div>
-            <div style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', marginTop: '4px' }}>
+            <div style={{ fontFamily: 'var(--font-serif)', fontSize: '21px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '4px' }}>
               The Horizon Penthouse
             </div>
-            <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '2px' }}>
               Worli Sea Face, High-Rise Residence
             </div>
           </div>
 
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--text-muted)', letterSpacing: '0.1em' }}>
               CARPET AREA & TIMELINE
             </div>
-            <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--accent-cyan)', marginTop: '4px' }}>
+            <div style={{ fontSize: '17px', fontWeight: 800, color: 'var(--color-teal-dark)', marginTop: '6px' }}>
               3,850 sq.ft • 52 Days
             </div>
-            <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '2px' }}>
               Delivered 3 Days Ahead of 55-Day Contract
             </div>
           </div>
 
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--text-muted)', letterSpacing: '0.1em' }}>
               BOQ COST ADHERENCE
             </div>
-            <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--accent-gold)', marginTop: '4px' }}>
+            <div style={{ fontSize: '17px', fontWeight: 800, color: 'var(--color-gold-dark)', marginTop: '6px' }}>
               0.4% Cost Variance
             </div>
-            <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '2px' }}>
               Zero Unapproved Surprises or Hidden Markups
             </div>
           </div>
 
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--text-muted)', letterSpacing: '0.1em' }}>
               KEY CIVIL & JOINERY SCOPE
             </div>
-            <div style={{ fontSize: '13px', color: '#FFF', marginTop: '4px', lineHeight: 1.45 }}>
+            <div style={{ fontSize: '12.5px', color: 'var(--text-body)', marginTop: '6px', lineHeight: 1.55 }}>
               • Full RCC wall relocation & sound-damped MEP<br />
               • Calacatta Gold 7-stage diamond polish<br />
               • Fluted walnut panels on BWP Marine core

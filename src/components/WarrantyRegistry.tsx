@@ -26,9 +26,16 @@ export const WarrantyRegistry: React.FC = () => {
   };
 
   return (
-    <section id="warranty" style={{ padding: '80px 0', background: 'rgba(14, 19, 28, 0.65)', width: '100%' }}>
+    <section
+      id="warranty"
+      style={{
+        padding: '88px 0',
+        background: 'var(--bg-secondary)',
+        borderTop: '1px solid var(--border-light)',
+        width: '100%',
+      }}
+    >
       <div className="container">
-        {/* Section Header */}
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
           <div className="section-badge">
             <Award size={13} />
@@ -38,16 +45,15 @@ export const WarrantyRegistry: React.FC = () => {
             10-Year Structural & Hardware Warranty Registry
           </h2>
           <p className="section-subtitle" style={{ margin: '14px auto 0' }}>
-            Local contractors vanish after the final check clears.
-            Crystal Designs archives every delivered project into a searchable warranty registry with a 24-hour technician dispatch commitment.
+            Local contractors disappear after final payment. Crystal Designs archives every delivered home into a verifiable digital registry backed by a 24-hour technician SLA.
           </p>
         </div>
 
-        {/* 4 Warranty Coverage Pillars */}
+        {/* 4 Warranty Pillars */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
             gap: '20px',
             marginBottom: '40px',
           }}
@@ -76,53 +82,49 @@ export const WarrantyRegistry: React.FC = () => {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="glass-card"
+              className="card-luxury"
               style={{
                 padding: '26px',
-                background: 'var(--bg-surface)',
-                border: '1px solid rgba(0, 210, 196, 0.2)',
+                borderTop: `3px solid ${idx % 2 === 0 ? 'var(--color-teal)' : 'var(--color-gold)'}`,
               }}
             >
               <div
                 style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '26px',
-                  fontWeight: 800,
-                  color: 'var(--accent-cyan)',
-                  marginBottom: '6px',
-                  textShadow: '0 0 15px rgba(0, 210, 196, 0.25)',
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: '34px',
+                  fontWeight: 600,
+                  color: idx % 2 === 0 ? 'var(--color-teal-dark)' : 'var(--color-gold-dark)',
+                  lineHeight: 1,
+                  marginBottom: '8px',
                 }}
               >
                 {item.years}
               </div>
-              <div style={{ fontWeight: 600, fontSize: '15px', color: '#FFF', marginBottom: '6px' }}>
+              <div style={{ fontWeight: 700, fontSize: '15.5px', color: 'var(--text-primary)', marginBottom: '6px' }}>
                 {item.title}
               </div>
-              <div style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+              <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                 {item.desc}
               </div>
             </div>
           ))}
         </div>
 
-        {/* Interactive Warranty Search Box & Certificate Card */}
+        {/* Interactive Warranty Search & Certificate */}
         <div
-          className="glass-card"
+          className="card-luxury"
           style={{
             maxWidth: '980px',
             margin: '0 auto',
-            padding: '40px',
-            background: 'rgba(9, 12, 18, 0.95)',
-            border: '1px solid rgba(0, 210, 196, 0.3)',
-            boxShadow: '0 30px 80px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 210, 196, 0.08)',
+            padding: '38px',
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '28px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '26px' }}>
             <div>
-              <h3 style={{ fontSize: '20px', fontWeight: 600, color: '#FFF' }}>
+              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '26px', fontWeight: 600, color: 'var(--text-primary)' }}>
                 Verify Project Warranty Certificate
               </h3>
-              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '2px' }}>
+              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '3px' }}>
                 Enter the serial number stamped on your handover certificate or cabinet carcass.
               </p>
             </div>
@@ -130,29 +132,28 @@ export const WarrantyRegistry: React.FC = () => {
             <button
               onClick={() => setClaimModalOpen(true)}
               className="btn-secondary"
-              style={{ padding: '9px 20px', fontSize: '13px', borderColor: 'rgba(0, 210, 196, 0.3)', color: 'var(--accent-cyan)' }}
+              style={{ padding: '10px 20px', fontSize: '12.5px', borderColor: 'var(--border-teal)', color: 'var(--color-teal-dark)' }}
             >
               <Wrench size={14} />
               <span>Request Service / Maintenance</span>
             </button>
           </div>
 
-          {/* Search Form */}
-          <form onSubmit={handleSearch} style={{ display: 'flex', gap: '12px', marginBottom: '24px', flexWrap: 'wrap' }}>
+          <form onSubmit={handleSearch} style={{ display: 'flex', gap: '12px', marginBottom: '20px', flexWrap: 'wrap' }}>
             <div
               style={{
                 flex: 1,
-                minWidth: '260px',
+                minWidth: '250px',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
-                background: 'rgba(9, 12, 18, 0.9)',
-                border: '1px solid rgba(0, 210, 196, 0.25)',
-                borderRadius: '8px',
-                padding: '12px 16px',
+                gap: '10px',
+                background: 'var(--bg-primary)',
+                border: '1px solid var(--border-medium)',
+                borderRadius: '9999px',
+                padding: '12px 18px',
               }}
             >
-              <Search size={16} color="var(--accent-cyan)" />
+              <Search size={16} color="var(--color-teal-dark)" />
               <input
                 type="text"
                 placeholder="Try CD-2024-8841 or CD-2024-7729"
@@ -162,23 +163,24 @@ export const WarrantyRegistry: React.FC = () => {
                   background: 'transparent',
                   border: 'none',
                   outline: 'none',
-                  color: '#FFF',
-                  fontSize: '13px',
+                  color: 'var(--text-primary)',
+                  fontSize: '13.5px',
                   width: '100%',
                   fontFamily: 'var(--font-mono)',
+                  fontWeight: 600,
                 }}
               />
             </div>
 
-            <button type="submit" className="btn-primary" style={{ padding: '12px 24px', fontSize: '13px' }}>
+            <button type="submit" className="btn-primary" style={{ padding: '12px 26px', fontSize: '13px' }}>
               Verify Serial
             </button>
           </form>
 
           {/* Quick Demo Buttons */}
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
-              CLICK DEMO CERTIFICATES:
+            <span style={{ fontSize: '10.5px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', letterSpacing: '0.08em' }}>
+              DEMO CERTIFICATES:
             </span>
             <button
               onClick={() => {
@@ -186,13 +188,14 @@ export const WarrantyRegistry: React.FC = () => {
                 setFoundRecord(WARRANTY_RECORDS[0]);
               }}
               style={{
-                background: 'rgba(0, 210, 196, 0.1)',
-                border: '1px solid rgba(0, 210, 196, 0.3)',
-                color: 'var(--accent-cyan)',
-                padding: '5px 12px',
-                borderRadius: '6px',
+                background: 'var(--color-teal-tint)',
+                border: '1px solid var(--border-teal)',
+                color: 'var(--color-teal-dark)',
+                padding: '5px 13px',
+                borderRadius: '9999px',
                 fontSize: '11px',
                 fontFamily: 'var(--font-mono)',
+                fontWeight: 700,
                 cursor: 'pointer',
               }}
             >
@@ -204,13 +207,14 @@ export const WarrantyRegistry: React.FC = () => {
                 setFoundRecord(WARRANTY_RECORDS[1]);
               }}
               style={{
-                background: 'rgba(212, 175, 55, 0.1)',
-                border: '1px solid rgba(212, 175, 55, 0.3)',
-                color: 'var(--accent-gold)',
-                padding: '5px 12px',
-                borderRadius: '6px',
+                background: 'var(--color-gold-tint)',
+                border: '1px solid var(--border-gold)',
+                color: 'var(--color-gold-dark)',
+                padding: '5px 13px',
+                borderRadius: '9999px',
                 fontSize: '11px',
                 fontFamily: 'var(--font-mono)',
+                fontWeight: 700,
                 cursor: 'pointer',
               }}
             >
@@ -218,27 +222,26 @@ export const WarrantyRegistry: React.FC = () => {
             </button>
           </div>
 
-          {/* Digital Certificate Display Card */}
+          {/* Digital Certificate Card */}
           {foundRecord ? (
             <div
               style={{
-                background: 'rgba(9, 12, 18, 0.9)',
-                borderRadius: '16px',
-                border: '1px solid rgba(0, 210, 196, 0.35)',
-                padding: '32px',
+                background: 'var(--bg-primary)',
+                borderRadius: '18px',
+                border: '1.5px solid var(--border-gold)',
+                padding: '30px',
                 position: 'relative',
-                boxShadow: '0 0 25px rgba(0, 210, 196, 0.1)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px', marginBottom: '22px' }}>
                 <div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-cyan)', letterSpacing: '0.12em', fontWeight: 700 }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--color-teal-dark)', letterSpacing: '0.12em', fontWeight: 700 }}>
                     CERTIFICATE OF TURNKEY WARRANTY & SPECIFICATION
                   </div>
-                  <h4 style={{ fontSize: '22px', fontWeight: 700, color: '#FFF', marginTop: '4px' }}>
+                  <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '26px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '4px' }}>
                     {foundRecord.projectName}
                   </h4>
-                  <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+                  <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '2px' }}>
                     Client: {foundRecord.clientName} • {foundRecord.location} ({foundRecord.squareFeet} sq.ft)
                   </div>
                 </div>
@@ -249,58 +252,59 @@ export const WarrantyRegistry: React.FC = () => {
                     alignItems: 'center',
                     gap: '6px',
                     padding: '6px 14px',
-                    borderRadius: '8px',
-                    background: 'rgba(0, 210, 196, 0.12)',
-                    border: '1px solid rgba(0, 210, 196, 0.4)',
-                    color: 'var(--accent-cyan)',
+                    borderRadius: '9999px',
+                    background: 'var(--color-teal-tint)',
+                    border: '1px solid var(--border-teal)',
+                    color: 'var(--color-teal-dark)',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '12px',
+                    fontSize: '11px',
                     fontWeight: 700,
                   }}
                 >
-                  <ShieldCheck size={16} />
+                  <ShieldCheck size={15} />
                   <span>{foundRecord.status}</span>
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '22px' }}>
-                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '14px 18px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
-                  <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>SERIAL NUMBER</div>
-                  <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--accent-cyan)', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '14px', marginBottom: '22px' }}>
+                <div style={{ background: 'var(--bg-surface)', padding: '14px 18px', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
+                  <div style={{ fontSize: '10.5px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>SERIAL NUMBER</div>
+                  <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--color-teal-dark)', marginTop: '3px', fontFamily: 'var(--font-mono)' }}>
                     {foundRecord.serialNumber}
                   </div>
                 </div>
 
-                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '14px 18px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
-                  <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>HANDOVER DATE</div>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#FFF', marginTop: '2px' }}>
+                <div style={{ background: 'var(--bg-surface)', padding: '14px 18px', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
+                  <div style={{ fontSize: '10.5px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>HANDOVER DATE</div>
+                  <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)', marginTop: '3px' }}>
                     {foundRecord.handoverDate}
                   </div>
                 </div>
 
-                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '14px 18px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
-                  <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>WARRANTY VALIDITY</div>
-                  <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--accent-gold)', marginTop: '2px' }}>
+                <div style={{ background: 'var(--bg-surface)', padding: '14px 18px', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
+                  <div style={{ fontSize: '10.5px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>WARRANTY VALIDITY</div>
+                  <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--color-gold-dark)', marginTop: '3px' }}>
                     {foundRecord.warrantyExpiry}
                   </div>
                 </div>
               </div>
 
               <div>
-                <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: '8px' }}>
-                  COVERED CORE MATERIALS & OEM CERTIFICATIONS:
+                <div style={{ fontSize: '10.5px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: '10px', fontWeight: 700 }}>
+                  COVERED CORE MATERIALS & OEM CERTIFICATIONS
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {foundRecord.materialsCovered.map((m, idx) => (
                     <span
                       key={idx}
                       style={{
-                        background: 'rgba(0, 210, 196, 0.08)',
-                        border: '1px solid rgba(0, 210, 196, 0.25)',
-                        color: 'var(--accent-cyan)',
+                        background: 'var(--bg-surface)',
+                        border: '1px solid var(--border-medium)',
+                        color: 'var(--text-primary)',
                         fontSize: '12px',
+                        fontWeight: 600,
                         padding: '5px 12px',
-                        borderRadius: '6px',
+                        borderRadius: '9999px',
                       }}
                     >
                       {m}
@@ -312,7 +316,7 @@ export const WarrantyRegistry: React.FC = () => {
               <div
                 style={{
                   marginTop: '22px',
-                  paddingTop: '18px',
+                  paddingTop: '16px',
                   borderTop: '1px solid var(--border-light)',
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -324,7 +328,9 @@ export const WarrantyRegistry: React.FC = () => {
                 }}
               >
                 <span>Audit Status: {foundRecord.lastInspectionDate}</span>
-                <span style={{ color: 'var(--accent-gold)', fontWeight: 600 }}>Crystal QA Seal: #IS9001-VERIFIED</span>
+                <span style={{ color: 'var(--color-gold-dark)', fontWeight: 700, fontFamily: 'var(--font-mono)', fontSize: '11.5px' }}>
+                  Crystal QA Seal: #IS9001-VERIFIED
+                </span>
               </div>
             </div>
           ) : (
@@ -334,17 +340,17 @@ export const WarrantyRegistry: React.FC = () => {
           )}
         </div>
 
-        {/* Modal: Warranty Service Request */}
+        {/* Service Request Modal */}
         {claimModalOpen && (
-          <div className="modal-overlay">
+          <div className="modal-overlay" onClick={() => setClaimModalOpen(false)}>
             <div
-              className="glass-card"
+              className="card-luxury"
+              onClick={(e) => e.stopPropagation()}
               style={{
                 maxWidth: '520px',
                 width: '100%',
-                background: '#0E131C',
-                border: '1px solid rgba(0, 210, 196, 0.3)',
-                padding: '36px',
+                borderRadius: '24px',
+                padding: '34px',
                 position: 'relative',
               }}
             >
@@ -352,37 +358,43 @@ export const WarrantyRegistry: React.FC = () => {
                 onClick={() => setClaimModalOpen(false)}
                 style={{
                   position: 'absolute',
-                  top: '16px',
-                  right: '16px',
-                  background: 'transparent',
-                  border: 'none',
+                  top: '18px',
+                  right: '18px',
+                  width: '34px',
+                  height: '34px',
+                  borderRadius: '50%',
+                  background: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-light)',
                   color: 'var(--text-secondary)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                   cursor: 'pointer',
                 }}
               >
-                <X size={20} />
+                <X size={18} />
               </button>
 
               {!claimSubmitted ? (
                 <form onSubmit={handleClaimSubmit}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
                     <div
                       style={{
-                        width: '40px',
-                        height: '40px',
-                        borderRadius: '10px',
-                        background: 'rgba(0, 210, 196, 0.15)',
-                        border: '1px solid rgba(0, 210, 196, 0.3)',
+                        width: '44px',
+                        height: '44px',
+                        borderRadius: '12px',
+                        background: 'var(--color-teal-tint)',
+                        border: '1px solid var(--border-teal)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: 'var(--accent-cyan)',
+                        color: 'var(--color-teal-dark)',
                       }}
                     >
                       <Wrench size={20} />
                     </div>
                     <div>
-                      <h4 style={{ fontSize: '18px', fontWeight: 600, color: '#FFF' }}>
+                      <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.1 }}>
                         Service / Maintenance Ticket
                       </h4>
                       <p style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -391,9 +403,9 @@ export const WarrantyRegistry: React.FC = () => {
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '20px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '22px' }}>
                     <div>
-                      <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
+                      <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
                         Warranty Serial / Project Name
                       </label>
                       <input
@@ -401,53 +413,27 @@ export const WarrantyRegistry: React.FC = () => {
                         required
                         defaultValue={foundRecord ? foundRecord.serialNumber : ''}
                         placeholder="e.g. CD-2024-8841"
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px',
-                          background: '#090C12',
-                          border: '1px solid rgba(0, 210, 196, 0.25)',
-                          borderRadius: '8px',
-                          color: '#FFF',
-                          fontSize: '13px',
-                        }}
+                        className="input-luxury"
                       />
                     </div>
 
                     <div>
-                      <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
+                      <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
                         Phone / Contact Number
                       </label>
                       <input
                         type="tel"
                         required
                         placeholder="+91 98200 XXXXX"
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px',
-                          background: '#090C12',
-                          border: '1px solid rgba(0, 210, 196, 0.25)',
-                          borderRadius: '8px',
-                          color: '#FFF',
-                          fontSize: '13px',
-                        }}
+                        className="input-luxury"
                       />
                     </div>
 
                     <div>
-                      <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
+                      <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
                         Nature of Issue
                       </label>
-                      <select
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px',
-                          background: '#090C12',
-                          border: '1px solid rgba(0, 210, 196, 0.25)',
-                          borderRadius: '8px',
-                          color: '#FFF',
-                          fontSize: '13px',
-                        }}
-                      >
+                      <select className="input-luxury">
                         <option>Hinge / Runner alignment or soft-close damping</option>
                         <option>Shutter / Carcass adjustment</option>
                         <option>Electrical / Lighting driver check</option>
@@ -457,22 +443,14 @@ export const WarrantyRegistry: React.FC = () => {
                     </div>
 
                     <div>
-                      <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
+                      <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
                         Description
                       </label>
                       <textarea
                         rows={3}
                         placeholder="Describe what needs attention..."
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px',
-                          background: '#090C12',
-                          border: '1px solid rgba(0, 210, 196, 0.25)',
-                          borderRadius: '8px',
-                          color: '#FFF',
-                          fontSize: '13px',
-                          resize: 'none',
-                        }}
+                        className="input-luxury"
+                        style={{ resize: 'none' }}
                       />
                     </div>
                   </div>
@@ -483,11 +461,11 @@ export const WarrantyRegistry: React.FC = () => {
                 </form>
               ) : (
                 <div style={{ textAlign: 'center', padding: '24px 0' }}>
-                  <CheckCircle2 size={44} color="var(--accent-cyan)" style={{ margin: '0 auto 14px' }} />
-                  <h4 style={{ fontSize: '20px', fontWeight: 600, color: '#FFF' }}>
+                  <CheckCircle2 size={44} color="var(--color-teal)" style={{ margin: '0 auto 14px' }} />
+                  <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '26px', fontWeight: 600, color: 'var(--text-primary)' }}>
                     Service Ticket Dispatched!
                   </h4>
-                  <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '8px' }}>
+                  <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginTop: '8px', lineHeight: 1.6 }}>
                     Ticket #TK-{Math.floor(10000 + Math.random() * 90000)} created. Our mobile service team will visit within 24 hours.
                   </p>
                 </div>

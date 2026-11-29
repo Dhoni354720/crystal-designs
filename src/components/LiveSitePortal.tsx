@@ -12,9 +12,18 @@ export const LiveSitePortal: React.FC = () => {
   };
 
   return (
-    <section id="site-portal" style={{ padding: '80px 0', position: 'relative', width: '100%' }}>
+    <section
+      id="site-portal"
+      style={{
+        padding: '88px 0',
+        background: 'var(--bg-secondary)',
+        borderTop: '1px solid var(--border-light)',
+        borderBottom: '1px solid var(--border-light)',
+        position: 'relative',
+        width: '100%',
+      }}
+    >
       <div className="container">
-        {/* Section Header */}
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
           <div className="section-badge">
             <Smartphone size={13} />
@@ -24,27 +33,26 @@ export const LiveSitePortal: React.FC = () => {
             The "Live Site Portal" Client Teaser
           </h2>
           <p className="section-subtitle" style={{ margin: '14px auto 0' }}>
-            Never step onto a dusty job site during office hours. Our active homeowners track laser-verified milestones, daily photo logs, and 94-point QA checklists right from their phone.
+            Never step onto a dusty job site during office hours. Homeowners track laser-verified milestones, daily photo logs, and 94-point QA audits right from their phone.
           </p>
         </div>
 
-        {/* Dashboard Mockup Container */}
+        {/* Executive Portal Window */}
         <div
-          className="glass-card"
+          className="card-luxury"
           style={{
-            maxWidth: '1280px',
+            maxWidth: '1240px',
             margin: '0 auto',
-            border: '1px solid rgba(0, 210, 196, 0.25)',
-            boxShadow: '0 30px 80px rgba(0, 0, 0, 0.75), 0 0 30px rgba(0, 210, 196, 0.08)',
             overflow: 'hidden',
+            boxShadow: 'var(--shadow-elevation)',
           }}
         >
-          {/* Dashboard Header Bar */}
+          {/* Portal Header Bar (Deep Navy Anchor) */}
           <div
             style={{
-              padding: '16px 28px',
-              background: 'rgba(9, 12, 18, 0.98)',
-              borderBottom: '1px solid var(--border-light)',
+              padding: '18px 28px',
+              background: '#0B1F3A',
+              color: '#FAF7F2',
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
@@ -58,20 +66,20 @@ export const LiveSitePortal: React.FC = () => {
                   width: '10px',
                   height: '10px',
                   borderRadius: '50%',
-                  background: 'var(--accent-cyan)',
-                  boxShadow: '0 0 12px var(--accent-cyan)',
+                  background: '#48D1CB',
+                  boxShadow: '0 0 12px #48D1CB',
                 }}
               />
               <div>
-                <span style={{ fontWeight: 700, fontSize: '15px', color: '#FFF' }}>
+                <span style={{ fontWeight: 700, fontSize: '15px', color: '#FAF7F2' }}>
                   The Altamount Villa • Site Tracker #CD-904
                 </span>
                 <span
                   style={{
-                    marginLeft: '8px',
+                    marginLeft: '10px',
                     fontSize: '11px',
                     fontFamily: 'var(--font-mono)',
-                    color: 'var(--accent-cyan)',
+                    color: '#48D1CB',
                   }}
                 >
                   [PHASE 4 OF 5: ON-SITE JOINERY]
@@ -79,80 +87,53 @@ export const LiveSitePortal: React.FC = () => {
               </div>
             </div>
 
-            {/* Dashboard Tabs */}
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <button
-                onClick={() => setActiveTab('timeline')}
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  border: '1px solid',
-                  borderColor: activeTab === 'timeline' ? 'var(--accent-cyan)' : 'transparent',
-                  background: activeTab === 'timeline' ? 'rgba(0, 210, 196, 0.15)' : 'transparent',
-                  color: activeTab === 'timeline' ? 'var(--accent-cyan)' : 'var(--text-secondary)',
-                  fontSize: '12px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                }}
-              >
-                <Camera size={13} />
-                <span>Daily Photo Log</span>
-              </button>
-
-              <button
-                onClick={() => setActiveTab('qa')}
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  border: '1px solid',
-                  borderColor: activeTab === 'qa' ? 'var(--accent-cyan)' : 'transparent',
-                  background: activeTab === 'qa' ? 'rgba(0, 210, 196, 0.15)' : 'transparent',
-                  color: activeTab === 'qa' ? 'var(--accent-cyan)' : 'var(--text-secondary)',
-                  fontSize: '12px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                }}
-              >
-                <ShieldCheck size={13} />
-                <span>94-Point QA Audit</span>
-              </button>
-
-              <button
-                onClick={() => setActiveTab('whatsapp')}
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  border: '1px solid',
-                  borderColor: activeTab === 'whatsapp' ? '#25D366' : 'transparent',
-                  background: activeTab === 'whatsapp' ? 'rgba(37, 211, 102, 0.15)' : 'transparent',
-                  color: activeTab === 'whatsapp' ? '#25D366' : 'var(--text-secondary)',
-                  fontSize: '12px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                }}
-              >
-                <MessageSquare size={13} />
-                <span>WhatsApp Sync</span>
-              </button>
+            {/* Tabs */}
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              {[
+                { id: 'timeline' as const, label: 'Daily Photo Log', icon: <Camera size={13} /> },
+                { id: 'qa' as const, label: '94-Point QA Audit', icon: <ShieldCheck size={13} /> },
+                { id: 'whatsapp' as const, label: 'WhatsApp Sync', icon: <MessageSquare size={13} /> },
+              ].map((t) => {
+                const active = activeTab === t.id;
+                const isWa = t.id === 'whatsapp';
+                return (
+                  <button
+                    key={t.id}
+                    onClick={() => setActiveTab(t.id)}
+                    style={{
+                      padding: '8px 16px',
+                      borderRadius: '9999px',
+                      border: '1px solid',
+                      borderColor: active
+                        ? (isWa ? '#25D366' : '#48D1CB')
+                        : 'rgba(250, 247, 242, 0.16)',
+                      background: active
+                        ? (isWa ? 'rgba(37, 211, 102, 0.18)' : 'rgba(43, 182, 176, 0.2)')
+                        : 'transparent',
+                      color: active ? (isWa ? '#4ADE80' : '#48D1CB') : 'rgba(250, 247, 242, 0.72)',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                    }}
+                  >
+                    {t.icon}
+                    <span>{t.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Simulated Toast Notification */}
+          {/* Simulated Toast */}
           {sentAlert && (
             <div
               style={{
-                background: 'rgba(0, 210, 196, 0.15)',
-                borderBottom: '1px solid var(--accent-cyan)',
-                color: '#FFF',
+                background: 'var(--color-teal-tint)',
+                borderBottom: '1px solid var(--border-teal)',
+                color: 'var(--text-primary)',
                 padding: '12px 28px',
                 display: 'flex',
                 alignItems: 'center',
@@ -161,51 +142,53 @@ export const LiveSitePortal: React.FC = () => {
                 animation: 'fadeIn 0.2s ease',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <CheckCircle size={16} color="var(--accent-cyan)" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600 }}>
+                <CheckCircle size={16} color="var(--color-teal-dark)" />
                 <span>[SIMULATION] Instant WhatsApp alert dispatched to client with high-res photo audit & laser report!</span>
               </div>
-              <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--accent-cyan)' }}>Just now</span>
+              <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--color-teal-dark)', fontWeight: 700 }}>
+                Just now
+              </span>
             </div>
           )}
 
           {/* Tab 1: Daily Photo Timeline */}
           {activeTab === 'timeline' && (
-            <div style={{ padding: '36px' }}>
+            <div style={{ padding: '32px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
-                <div style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
-                  Continuous audit stream updated by on-site Project Lead every 4 hours.
+                <div style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
+                  Continuous audit stream updated by your dedicated on-site Project Lead every 4 hours.
                 </div>
                 <button
                   onClick={handleSimulateAlert}
                   className="btn-secondary"
-                  style={{ padding: '8px 16px', fontSize: '12px', borderColor: 'rgba(0, 210, 196, 0.3)', color: 'var(--accent-cyan)' }}
+                  style={{ padding: '8px 16px', fontSize: '12px', borderColor: 'var(--border-teal)', color: 'var(--color-teal-dark)' }}
                 >
                   <BellRing size={13} />
-                  <span>Simulate Real-time Push Alert</span>
+                  <span>Simulate Real-Time Push Alert</span>
                 </button>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 {LIVE_SITE_LOGS.map((log, index) => (
                   <div
                     key={log.id}
                     style={{
                       display: 'flex',
-                      gap: '24px',
+                      flexWrap: 'wrap',
+                      gap: '22px',
                       padding: '22px',
-                      borderRadius: '12px',
-                      background: index === 0 ? 'rgba(0, 210, 196, 0.05)' : 'rgba(255, 255, 255, 0.02)',
+                      borderRadius: '16px',
+                      background: index === 0 ? 'var(--color-teal-tint)' : 'var(--bg-primary)',
                       border: '1px solid',
-                      borderColor: index === 0 ? 'rgba(0, 210, 196, 0.35)' : 'var(--border-light)',
+                      borderColor: index === 0 ? 'var(--border-teal)' : 'var(--border-light)',
                     }}
                   >
-                    {/* Timestamp column */}
-                    <div style={{ minWidth: '120px' }}>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', fontWeight: 700, color: '#FFF' }}>
+                    <div style={{ minWidth: '130px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)' }}>
                         {log.date}
                       </div>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-cyan)', marginTop: '2px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--color-teal-dark)', marginTop: '2px', fontWeight: 700 }}>
                         {log.time}
                       </div>
                       <div
@@ -214,10 +197,11 @@ export const LiveSitePortal: React.FC = () => {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '4px',
-                          padding: '3px 8px',
-                          borderRadius: '4px',
-                          background: 'rgba(0, 210, 196, 0.12)',
-                          color: 'var(--accent-cyan)',
+                          padding: '3px 9px',
+                          borderRadius: '9999px',
+                          background: 'var(--bg-surface)',
+                          border: '1px solid var(--border-teal)',
+                          color: 'var(--color-teal-dark)',
                           fontSize: '10px',
                           fontFamily: 'var(--font-mono)',
                           fontWeight: 700,
@@ -228,24 +212,23 @@ export const LiveSitePortal: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Content */}
-                    <div style={{ flex: 1 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                        <span
-                          style={{
-                            fontSize: '11px',
-                            fontFamily: 'var(--font-mono)',
-                            color: 'var(--text-muted)',
-                            textTransform: 'uppercase',
-                          }}
-                        >
-                          {log.phase}
-                        </span>
-                      </div>
-                      <h4 style={{ fontSize: '16px', fontWeight: 600, color: '#FFF', marginBottom: '6px' }}>
+                    <div style={{ flex: 1, minWidth: '240px' }}>
+                      <span
+                        style={{
+                          fontSize: '10.5px',
+                          fontFamily: 'var(--font-mono)',
+                          color: 'var(--color-gold-dark)',
+                          textTransform: 'uppercase',
+                          fontWeight: 700,
+                          letterSpacing: '0.08em',
+                        }}
+                      >
+                        {log.phase}
+                      </span>
+                      <h4 style={{ fontSize: '16.5px', fontWeight: 700, color: 'var(--text-primary)', margin: '4px 0 6px' }}>
                         {log.title}
                       </h4>
-                      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                      <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                         {log.details}
                       </p>
                       <div
@@ -256,7 +239,7 @@ export const LiveSitePortal: React.FC = () => {
                           color: 'var(--text-muted)',
                         }}
                       >
-                        Signed off by: {log.inspectorName}
+                        Signed off by: <b style={{ color: 'var(--text-primary)' }}>{log.inspectorName}</b>
                       </div>
                     </div>
                   </div>
@@ -267,13 +250,13 @@ export const LiveSitePortal: React.FC = () => {
 
           {/* Tab 2: 94-Point Digital QA Audit */}
           {activeTab === 'qa' && (
-            <div style={{ padding: '36px' }}>
+            <div style={{ padding: '32px' }}>
               <div style={{ marginBottom: '24px' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#FFF' }}>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', fontWeight: 600, color: 'var(--text-primary)' }}>
                   Institutional 94-Point Handover Audit Protocol
                 </h3>
-                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>
-                  Every Crystal site passes rigorous laser tolerances, electrical insulation Megger checks, and 10-Bar plumbing pressure testing before homeowner move-in.
+                <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginTop: '4px' }}>
+                  Every Crystal site passes laser tolerances, electrical Megger insulation checks, and 10-Bar plumbing pressure testing before handover.
                 </p>
               </div>
 
@@ -283,23 +266,24 @@ export const LiveSitePortal: React.FC = () => {
                     key={i}
                     style={{
                       padding: '24px',
-                      borderRadius: '14px',
-                      background: 'rgba(9, 12, 18, 0.7)',
-                      border: '1px solid rgba(0, 210, 196, 0.2)',
+                      borderRadius: '16px',
+                      background: 'var(--bg-primary)',
+                      border: '1px solid var(--border-light)',
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                      <div style={{ fontWeight: 700, fontSize: '15px', color: 'var(--accent-cyan)' }}>
+                      <div style={{ fontWeight: 700, fontSize: '15px', color: 'var(--text-primary)' }}>
                         {sec.category}
                       </div>
                       <span
                         style={{
                           fontFamily: 'var(--font-mono)',
-                          fontSize: '11px',
-                          color: 'var(--accent-cyan)',
-                          background: 'rgba(0, 210, 196, 0.1)',
-                          padding: '3px 8px',
-                          borderRadius: '4px',
+                          fontSize: '10.5px',
+                          color: 'var(--color-teal-dark)',
+                          background: 'var(--color-teal-tint)',
+                          border: '1px solid var(--border-teal)',
+                          padding: '3px 9px',
+                          borderRadius: '9999px',
                           fontWeight: 700,
                         }}
                       >
@@ -309,9 +293,9 @@ export const LiveSitePortal: React.FC = () => {
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                       {sec.items.map((item, idx) => (
-                        <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '12px' }}>
-                          <CheckCircle size={15} color="var(--accent-cyan)" style={{ flexShrink: 0, marginTop: '2px' }} />
-                          <span style={{ color: 'var(--text-primary)' }}>{item}</span>
+                        <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '12.5px' }}>
+                          <CheckCircle size={15} color="var(--color-teal)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                          <span style={{ color: 'var(--text-body)' }}>{item}</span>
                         </div>
                       ))}
                     </div>
@@ -323,27 +307,26 @@ export const LiveSitePortal: React.FC = () => {
 
           {/* Tab 3: WhatsApp Sync Preview */}
           {activeTab === 'whatsapp' && (
-            <div style={{ padding: '36px', display: 'flex', justifyContent: 'center' }}>
+            <div style={{ padding: '36px', display: 'flex', justifyContent: 'center', background: 'var(--bg-primary)' }}>
               <div
                 style={{
                   maxWidth: '440px',
                   width: '100%',
                   background: '#0B141A',
                   borderRadius: '24px',
-                  border: '1px solid rgba(0, 210, 196, 0.25)',
+                  border: '1px solid var(--border-medium)',
                   overflow: 'hidden',
-                  boxShadow: '0 20px 50px rgba(0,0,0,0.8), 0 0 25px rgba(0, 210, 196, 0.1)',
+                  boxShadow: 'var(--shadow-elevation)',
                 }}
               >
-                {/* Simulated WhatsApp Header */}
                 <div
                   style={{
                     background: '#202C33',
-                    padding: '12px 18px',
+                    padding: '14px 18px',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '12px',
-                    borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+                    borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
                   }}
                 >
                   <div
@@ -352,7 +335,7 @@ export const LiveSitePortal: React.FC = () => {
                       height: '40px',
                       borderRadius: '50%',
                       background: 'var(--gradient-brand)',
-                      color: '#080B10',
+                      color: '#0B1F3A',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -372,28 +355,27 @@ export const LiveSitePortal: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Simulated WhatsApp Message Bubbles */}
                 <div style={{ padding: '24px 18px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                   <div
                     style={{
                       alignSelf: 'flex-start',
                       maxWidth: '92%',
                       background: '#202C33',
-                      borderRadius: '10px 10px 10px 0',
+                      borderRadius: '12px 12px 12px 0',
                       padding: '12px 14px',
                       color: '#E9EDEF',
                       fontSize: '12.5px',
-                      lineHeight: 1.5,
+                      lineHeight: 1.55,
                     }}
                   >
-                    <div style={{ fontWeight: 700, color: 'var(--accent-cyan)', marginBottom: '4px' }}>
-                      📢 DAILY SITE MILESTONE SUMMARY
+                    <div style={{ fontWeight: 700, color: '#48D1CB', marginBottom: '6px' }}>
+                      DAILY SITE MILESTONE SUMMARY
                     </div>
                     Good evening, Dr. Singhania. Here is your daily site update for <b>The Altamount Villa</b>:
                     <br /><br />
-                    ✅ Master wardrobe carcasses edge-banded (Homag 200°C PUR melt).<br />
-                    ✅ Bosch laser level inspection passed with 0.0mm deflection.<br />
-                    ✅ Tomorrow's task: Italian Calacatta 3rd-stage hone crystallization.
+                    ✓ Master wardrobe carcasses edge-banded (Homag 200°C PUR melt).<br />
+                    ✓ Bosch laser level inspection passed with 0.0mm deflection.<br />
+                    ✓ Tomorrow: Italian Calacatta 3rd-stage hone crystallization.
                     <br /><br />
                     <span style={{ fontSize: '10px', color: '#8696A0', float: 'right' }}>06:30 PM • Read</span>
                   </div>
@@ -403,15 +385,15 @@ export const LiveSitePortal: React.FC = () => {
                       alignSelf: 'flex-end',
                       maxWidth: '82%',
                       background: '#005C4B',
-                      borderRadius: '10px 10px 0 10px',
+                      borderRadius: '12px 12px 0 12px',
                       padding: '10px 14px',
                       color: '#E9EDEF',
                       fontSize: '12.5px',
                     }}
                   >
-                    Thank you Rajesh, finish looks exceptionally crisp! No site visit needed from my end tomorrow. 👍
+                    Thank you Rajesh, finish looks exceptionally crisp! No site visit needed from my end tomorrow.
                     <br />
-                    <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.6)', float: 'right' }}>06:34 PM • Sent</span>
+                    <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.65)', float: 'right' }}>06:34 PM • Sent</span>
                   </div>
                 </div>
               </div>

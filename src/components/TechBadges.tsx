@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Layers, Droplets, X, Check, Award } from 'lucide-react';
+import { ShieldCheck, Layers, Droplets, X, Check, Award, ArrowUpRight } from 'lucide-react';
 
 interface TechBadge {
   id: string;
+  index: string;
   name: string;
   tagline: string;
   icon: React.ReactNode;
+  accentColor: string;
   summary: string;
   features: string[];
   testStandard: string;
@@ -15,10 +17,13 @@ interface TechBadge {
 export const TECH_BADGES: TechBadge[] = [
   {
     id: 'strong-joinery',
+    index: '01',
     name: 'StrongJoinery™',
     tagline: 'Zero-Sag Mechanical Interlock System',
-    icon: <Layers size={24} color="var(--color-teal)" />,
-    summary: 'Our proprietary 32mm computer-bored interlocking dowel and cam-lock joinery system engineered on German CNC rigs. Eliminates carcass sagging and screw stripping over decades of heavy usage.',
+    icon: <Layers size={22} color="var(--color-teal-dark)" />,
+    accentColor: 'var(--color-teal)',
+    summary:
+      'Our proprietary 32mm computer-bored interlocking dowel and cam-lock joinery system engineered on German CNC rigs. Eliminates carcass sagging and screw stripping over decades of heavy usage.',
     features: [
       'Industrial-grade zinc alloy eccentric cam fasteners',
       'Dual fluted beechwood dowels pressed under pneumatic pressure',
@@ -26,14 +31,18 @@ export const TECH_BADGES: TechBadge[] = [
       'Zero drywall screw hacking into raw plywood core'
     ],
     testStandard: 'EN 14749 Level 3 Structural Rigidity & Durability Certified',
-    comparison: 'Local carpenters use uncalibrated drywall screws directly into hollow plywood cores, which strip and sag within 18 months.'
+    comparison:
+      'Local carpenters drive uncalibrated drywall screws directly into hollow plywood cores, which strip and sag within 18 months.'
   },
   {
     id: 'micro-air',
+    index: '02',
     name: 'MicroAir™',
     tagline: '200°C PUR Bubble-Free Edge Fusion',
-    icon: <ShieldCheck size={24} color="var(--color-gold)" />,
-    summary: 'Automated polyurethane reactive (PUR) edge banding applied at 200°C under 6-bar pressure on German Homag machines. Creates a microscopic, airtight hermetic seal with zero visible glue lines.',
+    icon: <ShieldCheck size={22} color="var(--color-gold-dark)" />,
+    accentColor: 'var(--color-gold)',
+    summary:
+      'Automated polyurethane reactive (PUR) edge banding applied at 200°C under 6-bar pressure on German Homag machines. Creates a microscopic, airtight hermetic seal with zero visible glue lines.',
     features: [
       'Moisture-curing polyurethane adhesive creates an irreversible cross-linked bond',
       'Hairline 0.05mm glue line — virtually invisible to the eye',
@@ -41,14 +50,18 @@ export const TECH_BADGES: TechBadge[] = [
       '100% peel-proof under coastal air-conditioning cycles'
     ],
     testStandard: 'DIN 68861-1 Adhesion & Hydrothermal Resistance Standard',
-    comparison: 'Traditional carpenters use manual rubber contact cement (Fevicol/SR) which deteriorates under air conditioning humidity, causing yellowing and edge peeling.'
+    comparison:
+      'Traditional carpenters use manual contact cement which deteriorates under air-conditioning humidity, causing yellowing and edge peeling.'
   },
   {
     id: 'hydro-shield',
+    index: '03',
     name: 'HydroShield™',
     tagline: '72-Hour Calibrated BWP Core Matrix',
-    icon: <Droplets size={24} color="var(--color-teal)" />,
-    summary: '100% gapless boiling-water-proof (IS:710) marine core impregnated with unextended synthetic phenol-formaldehyde resin and treated with organic micro-biocides against termites and borers.',
+    icon: <Droplets size={22} color="var(--color-teal-dark)" />,
+    accentColor: 'var(--color-teal)',
+    summary:
+      '100% gapless boiling-water-proof (IS:710) marine core impregnated with unextended synthetic phenol-formaldehyde resin and treated with organic micro-biocides against termites and borers.',
     features: [
       'Passed 72-hour continuous boiling water immersion with 0% delamination',
       'Calibrated on automated thickness planers for uniform 0.1mm flatness',
@@ -56,7 +69,8 @@ export const TECH_BADGES: TechBadge[] = [
       'Eco-friendly low formaldehyde emission (E1 compliant)'
     ],
     testStandard: 'IS:710 Marine Grade Bureau of Indian Standards (BIS) Certified',
-    comparison: 'Cheap commercial and MR-grade plywood absorbs moisture, swells by up to 25%, and develops irreversible termite and borer cavities.'
+    comparison:
+      'Cheap commercial and MR-grade plywood absorbs moisture, swells by up to 25%, and develops irreversible termite and borer cavities.'
   }
 ];
 
@@ -64,68 +78,118 @@ export const TechBadges: React.FC = () => {
   const [activeModal, setActiveModal] = useState<TechBadge | null>(null);
 
   return (
-    <section style={{ padding: '40px 0', background: 'var(--bg-secondary)', borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)' }}>
+    <section
+      style={{
+        padding: '64px 0',
+        background: 'var(--bg-secondary)',
+        borderTop: '1px solid var(--border-light)',
+        borderBottom: '1px solid var(--border-light)',
+      }}
+    >
       <div className="container">
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--color-teal-dark)', letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700 }}>
-            PROPRIETARY MANUFACTURING INNOVATIONS
-          </span>
-          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '26px', color: 'var(--color-navy)', marginTop: '4px' }}>
-            The Crystal Engineering Triple-Shield
-          </h3>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'flex-end',
+            justifyContent: 'space-between',
+            gap: '16px',
+            marginBottom: '32px',
+          }}
+        >
+          <div>
+            <span
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '10.5px',
+                color: 'var(--color-teal-dark)',
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                fontWeight: 700,
+              }}
+            >
+              PROPRIETARY MANUFACTURING INNOVATIONS
+            </span>
+            <h3
+              style={{
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(1.75rem, 2.8vw, 2.35rem)',
+                color: 'var(--text-primary)',
+                fontWeight: 500,
+                marginTop: '4px',
+              }}
+            >
+              The Crystal Engineering Triple-Shield
+            </h3>
+          </div>
+          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', maxWidth: '400px' }}>
+            Click any engineering standard below to inspect lab test certifications and failure prevention specs.
+          </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))', gap: '20px' }}>
           {TECH_BADGES.map((badge) => (
             <div
               key={badge.id}
               onClick={() => setActiveModal(badge)}
-              className="glass-card"
+              className="card-luxury"
               style={{
-                padding: '24px 28px',
+                padding: '26px 28px',
                 cursor: 'pointer',
                 display: 'flex',
-                alignItems: 'flex-start',
-                gap: '18px',
-                background: '#FFFFFF',
-                borderRadius: '16px',
-                border: '1px solid rgba(11, 31, 58, 0.08)',
-                transition: 'all 0.25s ease',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                borderTop: `3px solid ${badge.accentColor}`,
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.transform = 'translateY(-3px)')}
-              onMouseLeave={(e) => (e.currentTarget.style.transform = 'translateY(0)')}
             >
-              <div
-                style={{
-                  width: '52px',
-                  height: '52px',
-                  borderRadius: '14px',
-                  background: 'var(--color-teal-tint)',
-                  border: '1px solid rgba(43, 182, 176, 0.25)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                {badge.icon}
-              </div>
-
-              <div style={{ flex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ fontWeight: 800, fontSize: '17px', color: 'var(--color-navy)', letterSpacing: '-0.01em' }}>
-                    {badge.name}
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
+                  <div
+                    style={{
+                      width: '48px',
+                      height: '48px',
+                      borderRadius: '14px',
+                      background: 'var(--bg-secondary)',
+                      border: '1px solid var(--border-light)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    {badge.icon}
                   </div>
-                  <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--color-teal-dark)', fontWeight: 700 }}>
-                    EXPLORE →
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-muted)', fontWeight: 700 }}>
+                    SPEC {badge.index}
                   </span>
                 </div>
-                <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-gold-dark)', marginTop: '2px' }}>
+
+                <div style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.15 }}>
+                  {badge.name}
+                </div>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--color-gold-dark)', marginTop: '4px' }}>
                   {badge.tagline}
                 </div>
-                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '6px', lineHeight: 1.45 }}>
-                  {badge.summary.substring(0, 110)}...
+                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '10px', lineHeight: 1.55 }}>
+                  {badge.summary.substring(0, 118)}...
                 </p>
+              </div>
+
+              <div
+                style={{
+                  marginTop: '18px',
+                  paddingTop: '14px',
+                  borderTop: '1px solid var(--border-light)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  fontSize: '11.5px',
+                  fontFamily: 'var(--font-mono)',
+                  color: 'var(--color-teal-dark)',
+                  fontWeight: 700,
+                }}
+              >
+                <span>INSPECT LAB SPEC</span>
+                <ArrowUpRight size={15} />
               </div>
             </div>
           ))}
@@ -135,16 +199,15 @@ export const TechBadges: React.FC = () => {
         {activeModal && (
           <div className="modal-overlay" onClick={() => setActiveModal(null)}>
             <div
-              className="glass-card"
+              className="card-luxury"
               onClick={(e) => e.stopPropagation()}
               style={{
-                maxWidth: '620px',
+                maxWidth: '640px',
                 width: '100%',
-                background: '#FFFFFF',
                 borderRadius: '24px',
                 padding: '36px',
                 position: 'relative',
-                boxShadow: '0 25px 70px rgba(11, 31, 58, 0.2)',
+                boxShadow: 'var(--shadow-elevation)',
               }}
             >
               <button
@@ -153,23 +216,29 @@ export const TechBadges: React.FC = () => {
                   position: 'absolute',
                   top: '20px',
                   right: '20px',
-                  background: 'transparent',
-                  border: 'none',
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '50%',
+                  background: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-light)',
                   color: 'var(--text-secondary)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                   cursor: 'pointer',
                 }}
               >
-                <X size={20} />
+                <X size={18} />
               </button>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '18px' }}>
                 <div
                   style={{
                     width: '54px',
                     height: '54px',
                     borderRadius: '16px',
-                    background: 'var(--color-teal-tint)',
-                    border: '1px solid rgba(43, 182, 176, 0.3)',
+                    background: 'var(--bg-secondary)',
+                    border: '1px solid var(--border-gold)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -178,10 +247,10 @@ export const TechBadges: React.FC = () => {
                   {activeModal.icon}
                 </div>
                 <div>
-                  <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--color-teal-dark)', fontWeight: 700 }}>
-                    CRYSTAL PROPRIETARY TECHNOLOGY
+                  <div style={{ fontSize: '10.5px', fontFamily: 'var(--font-mono)', color: 'var(--color-teal-dark)', fontWeight: 700, letterSpacing: '0.12em' }}>
+                    CRYSTAL PROPRIETARY TECHNOLOGY • {activeModal.index}
                   </div>
-                  <h3 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--color-navy)' }}>
+                  <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '28px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.1 }}>
                     {activeModal.name}
                   </h3>
                   <div style={{ fontSize: '13px', color: 'var(--color-gold-dark)', fontWeight: 600 }}>
@@ -190,18 +259,18 @@ export const TechBadges: React.FC = () => {
                 </div>
               </div>
 
-              <p style={{ fontSize: '14px', color: 'var(--text-body)', lineHeight: 1.6, marginBottom: '20px' }}>
+              <p style={{ fontSize: '14px', color: 'var(--text-body)', lineHeight: 1.65, marginBottom: '20px' }}>
                 {activeModal.summary}
               </p>
 
-              <div style={{ background: 'var(--bg-secondary)', padding: '18px', borderRadius: '14px', marginBottom: '20px' }}>
-                <div style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--color-navy)', fontWeight: 700, marginBottom: '10px' }}>
-                  ENGINEERING SPECIFICATIONS:
+              <div style={{ background: 'var(--bg-secondary)', padding: '20px', borderRadius: '16px', marginBottom: '18px', border: '1px solid var(--border-light)' }}>
+                <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-primary)', fontWeight: 700, marginBottom: '12px', letterSpacing: '0.1em' }}>
+                  ENGINEERING SPECIFICATIONS
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
                   {activeModal.features.map((feat, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13px', color: 'var(--text-body)' }}>
-                      <Check size={16} color="var(--color-teal)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '13px', color: 'var(--text-body)' }}>
+                      <Check size={15} color="var(--color-teal)" style={{ flexShrink: 0, marginTop: '3px' }} />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -210,27 +279,27 @@ export const TechBadges: React.FC = () => {
 
               <div
                 style={{
-                  background: 'rgba(239, 68, 68, 0.05)',
-                  border: '1px solid rgba(239, 68, 68, 0.2)',
-                  borderRadius: '12px',
+                  background: 'rgba(220, 38, 38, 0.06)',
+                  border: '1px solid rgba(220, 38, 38, 0.2)',
+                  borderRadius: '14px',
                   padding: '14px 18px',
-                  marginBottom: '20px',
+                  marginBottom: '22px',
                 }}
               >
                 <div style={{ fontSize: '12px', fontWeight: 700, color: '#DC2626', marginBottom: '4px' }}>
-                  The Traditional Carpenter Failure:
+                  The Traditional Carpenter Failure
                 </div>
-                <p style={{ fontSize: '12.5px', color: 'var(--text-body)', lineHeight: 1.45 }}>
+                <p style={{ fontSize: '12.5px', color: 'var(--text-body)', lineHeight: 1.5 }}>
                   {activeModal.comparison}
                 </p>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: 'var(--text-secondary)', borderTop: '1px solid var(--border-light)', paddingTop: '16px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: 'var(--text-secondary)', borderTop: '1px solid var(--border-light)', paddingTop: '16px', gap: '12px', flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Award size={15} color="var(--color-teal)" />
                   <span style={{ fontWeight: 600 }}>{activeModal.testStandard}</span>
                 </div>
-                <button onClick={() => setActiveModal(null)} className="btn-primary" style={{ padding: '8px 18px', fontSize: '12px' }}>
+                <button onClick={() => setActiveModal(null)} className="btn-primary" style={{ padding: '9px 20px', fontSize: '12.5px' }}>
                   Close
                 </button>
               </div>

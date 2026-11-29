@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { FileSpreadsheet, Download, Search } from 'lucide-react';
+import { FileSpreadsheet, Download, Search, CheckCircle2 } from 'lucide-react';
 import { BOQ_ITEMS } from '../data/mockData';
 import { BOQTier } from '../types';
 
@@ -23,9 +23,7 @@ export const BOQExplorer: React.FC = () => {
   }, [selectedCategory, searchQuery]);
 
   const totalCalculated = useMemo(() => {
-    return filteredItems.reduce((acc, item) => {
-      return acc + item.rates[tier] * item.quantity;
-    }, 0);
+    return filteredItems.reduce((acc, item) => acc + item.rates[tier] * item.quantity, 0);
   }, [filteredItems, tier]);
 
   const handleDownloadBOQ = () => {
@@ -47,9 +45,18 @@ export const BOQExplorer: React.FC = () => {
   };
 
   return (
-    <section id="boq-demo" style={{ padding: '80px 0', position: 'relative', width: '100%' }}>
+    <section
+      id="boq-demo"
+      style={{
+        padding: '88px 0',
+        background: 'var(--bg-secondary)',
+        borderTop: '1px solid var(--border-light)',
+        borderBottom: '1px solid var(--border-light)',
+        position: 'relative',
+        width: '100%',
+      }}
+    >
       <div className="container">
-        {/* Section Header */}
         <div style={{ textAlign: 'center', marginBottom: '44px' }}>
           <div className="section-badge">
             <FileSpreadsheet size={13} />
@@ -59,35 +66,34 @@ export const BOQExplorer: React.FC = () => {
             The "Zero-Surprise" Transparent BOQ
           </h2>
           <p className="section-subtitle" style={{ margin: '14px auto 0' }}>
-            We kill the 30% contractor cost-creep by publishing itemized specifications upfront.
-            Inspect exact OEM brands, certified calibrated thicknesses, labor rates, and export our production BOQ demo.
+            We eliminate the 30% contractor cost-creep by publishing itemized specifications upfront. Inspect OEM brands, calibrated thicknesses, and export our production BOQ.
           </p>
         </div>
 
-        {/* Tier Switcher & Filter Controls */}
+        {/* Tier Switcher & Controls Bar */}
         <div
+          className="card-luxury"
           style={{
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '16px',
-            marginBottom: '24px',
-            background: 'var(--bg-surface)',
-            padding: '18px 28px',
-            borderRadius: '16px',
-            border: '1px solid rgba(0, 210, 196, 0.2)',
+            marginBottom: '20px',
+            padding: '18px 24px',
           }}
         >
           {/* Finish Tier Selector */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-secondary)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--text-muted)', letterSpacing: '0.1em', fontWeight: 700 }}>
               SPECIFICATION TIER:
             </span>
             <div
               style={{
                 display: 'inline-flex',
-                background: 'rgba(9, 12, 18, 0.8)',
+                flexWrap: 'wrap',
+                gap: '4px',
+                background: 'var(--bg-secondary)',
                 padding: '4px',
                 borderRadius: '9999px',
                 border: '1px solid var(--border-light)',
@@ -101,12 +107,11 @@ export const BOQExplorer: React.FC = () => {
                     padding: '8px 18px',
                     borderRadius: '9999px',
                     border: 'none',
-                    background: tier === t ? 'linear-gradient(135deg, #00D2C4 0%, #D4AF37 100%)' : 'transparent',
-                    color: tier === t ? '#080B10' : 'var(--text-secondary)',
-                    fontWeight: tier === t ? 800 : 500,
+                    background: tier === t ? '#0B1F3A' : 'transparent',
+                    color: tier === t ? '#FAF7F2' : 'var(--text-secondary)',
+                    fontWeight: tier === t ? 700 : 600,
                     fontSize: '12px',
                     cursor: 'pointer',
-                    textTransform: 'capitalize',
                     transition: 'all 0.2s',
                   }}
                 >
@@ -116,20 +121,20 @@ export const BOQExplorer: React.FC = () => {
             </div>
           </div>
 
-          {/* Search Input & Export Button */}
+          {/* Search & Export */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: 'rgba(9, 12, 18, 0.8)',
-                border: '1px solid rgba(0, 210, 196, 0.2)',
+                background: 'var(--bg-primary)',
+                border: '1px solid var(--border-medium)',
                 borderRadius: '9999px',
-                padding: '8px 16px',
+                padding: '9px 16px',
               }}
             >
-              <Search size={14} color="var(--accent-cyan)" />
+              <Search size={14} color="var(--color-teal-dark)" />
               <input
                 type="text"
                 placeholder="Search brand, ply, hinge..."
@@ -140,8 +145,8 @@ export const BOQExplorer: React.FC = () => {
                   border: 'none',
                   outline: 'none',
                   color: 'var(--text-primary)',
-                  fontSize: '12px',
-                  width: '180px',
+                  fontSize: '12.5px',
+                  width: '190px',
                 }}
               />
             </div>
@@ -149,67 +154,64 @@ export const BOQExplorer: React.FC = () => {
             <button
               onClick={handleDownloadBOQ}
               className="btn-primary"
-              style={{ padding: '10px 22px', fontSize: '13px' }}
+              style={{ padding: '10px 22px', fontSize: '12.5px' }}
             >
-              <Download size={14} />
-              <span>{downloadSuccess ? 'Downloaded!' : 'Export BOQ (.CSV)'}</span>
+              {downloadSuccess ? <CheckCircle2 size={14} /> : <Download size={14} />}
+              <span>{downloadSuccess ? 'BOQ Exported!' : 'Export BOQ (.CSV)'}</span>
             </button>
           </div>
         </div>
 
         {/* Category Pills */}
         <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '12px', marginBottom: '16px' }}>
-          {categories.map((c) => (
-            <button
-              key={c}
-              onClick={() => setSelectedCategory(c)}
-              style={{
-                padding: '8px 16px',
-                borderRadius: '8px',
-                border: '1px solid',
-                borderColor: selectedCategory === c ? 'var(--accent-cyan)' : 'var(--border-light)',
-                background: selectedCategory === c ? 'rgba(0, 210, 196, 0.15)' : 'rgba(255, 255, 255, 0.02)',
-                color: selectedCategory === c ? 'var(--accent-cyan)' : 'var(--text-secondary)',
-                fontSize: '12px',
-                fontWeight: selectedCategory === c ? 700 : 500,
-                whiteSpace: 'nowrap',
-                cursor: 'pointer',
-              }}
-            >
-              {c === 'all' ? 'All Scope Items' : c}
-            </button>
-          ))}
+          {categories.map((c) => {
+            const active = selectedCategory === c;
+            return (
+              <button
+                key={c}
+                onClick={() => setSelectedCategory(c)}
+                style={{
+                  padding: '8px 16px',
+                  borderRadius: '9999px',
+                  border: '1px solid',
+                  borderColor: active ? 'var(--color-teal)' : 'var(--border-medium)',
+                  background: active ? 'var(--color-teal)' : 'var(--bg-surface)',
+                  color: active ? '#FFFFFF' : 'var(--text-body)',
+                  fontSize: '12px',
+                  fontWeight: active ? 700 : 500,
+                  whiteSpace: 'nowrap',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s',
+                }}
+              >
+                {c === 'all' ? 'All Scope Items' : c}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Itemized Table */}
-        <div
-          style={{
-            background: 'var(--bg-surface)',
-            borderRadius: '18px',
-            border: '1px solid rgba(0, 210, 196, 0.2)',
-            overflow: 'hidden',
-          }}
-        >
+        {/* Itemized Ledger Table */}
+        <div className="card-luxury" style={{ overflow: 'hidden' }}>
           <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '820px' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '840px' }}>
               <thead>
-                <tr style={{ background: 'rgba(9, 12, 18, 0.95)', borderBottom: '1px solid var(--border-medium)' }}>
-                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
+                <tr style={{ background: '#0B1F3A', color: '#FAF7F2' }}>
+                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '10.5px', letterSpacing: '0.1em', color: 'rgba(250, 247, 242, 0.78)' }}>
                     ITEM & SCOPE
                   </th>
-                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
+                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '10.5px', letterSpacing: '0.1em', color: 'rgba(250, 247, 242, 0.78)' }}>
                     CERTIFIED MATERIAL SPECIFICATION
                   </th>
-                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
+                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '10.5px', letterSpacing: '0.1em', color: 'rgba(250, 247, 242, 0.78)' }}>
                     OEM BRAND
                   </th>
-                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)', textAlign: 'right' }}>
+                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '10.5px', letterSpacing: '0.1em', color: 'rgba(250, 247, 242, 0.78)', textAlign: 'right' }}>
                     QTY / UNIT
                   </th>
-                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)', textAlign: 'right' }}>
+                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '10.5px', letterSpacing: '0.1em', color: 'rgba(250, 247, 242, 0.78)', textAlign: 'right' }}>
                     RATE (₹)
                   </th>
-                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)', textAlign: 'right' }}>
+                  <th style={{ padding: '16px 22px', fontFamily: 'var(--font-mono)', fontSize: '10.5px', letterSpacing: '0.1em', color: 'var(--color-gold-light)', textAlign: 'right' }}>
                     TOTAL AMOUNT
                   </th>
                 </tr>
@@ -223,42 +225,43 @@ export const BOQExplorer: React.FC = () => {
                       key={item.id}
                       style={{
                         borderBottom: '1px solid var(--border-light)',
-                        background: idx % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255, 0.015)',
-                        transition: 'background 0.2s',
+                        background: idx % 2 === 0 ? 'var(--bg-surface)' : 'var(--bg-primary)',
                       }}
                     >
                       <td style={{ padding: '18px 22px', verticalAlign: 'top' }}>
-                        <div style={{ fontWeight: 600, fontSize: '14px', color: '#FFF' }}>{item.item}</div>
-                        <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--accent-cyan)', marginTop: '2px' }}>
+                        <div style={{ fontWeight: 700, fontSize: '14px', color: 'var(--text-primary)' }}>{item.item}</div>
+                        <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--color-teal-dark)', marginTop: '3px', fontWeight: 700 }}>
                           {item.category}
                         </div>
                       </td>
-                      <td style={{ padding: '18px 22px', fontSize: '13px', color: 'var(--text-secondary)', maxWidth: '340px' }}>
+                      <td style={{ padding: '18px 22px', fontSize: '13px', color: 'var(--text-secondary)', maxWidth: '340px', lineHeight: 1.55 }}>
                         {item.specification}
                       </td>
                       <td style={{ padding: '18px 22px', verticalAlign: 'top' }}>
                         <span
                           style={{
-                            background: 'rgba(0, 210, 196, 0.08)',
-                            border: '1px solid rgba(0, 210, 196, 0.25)',
-                            padding: '4px 8px',
-                            borderRadius: '4px',
+                            display: 'inline-block',
+                            background: 'var(--color-teal-tint)',
+                            border: '1px solid var(--border-teal)',
+                            padding: '4px 10px',
+                            borderRadius: '6px',
                             fontSize: '11px',
                             fontFamily: 'var(--font-mono)',
-                            color: 'var(--accent-cyan)',
+                            color: 'var(--color-teal-dark)',
+                            fontWeight: 700,
                             whiteSpace: 'nowrap',
                           }}
                         >
                           {item.brand}
                         </span>
                       </td>
-                      <td style={{ padding: '18px 22px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '13px', color: '#FFF', verticalAlign: 'top' }}>
+                      <td style={{ padding: '18px 22px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--text-primary)', fontWeight: 600, verticalAlign: 'top' }}>
                         {item.quantity} {item.unit}
                       </td>
                       <td style={{ padding: '18px 22px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--text-secondary)', verticalAlign: 'top' }}>
                         ₹{unitRate.toLocaleString('en-IN')}
                       </td>
-                      <td style={{ padding: '18px 22px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '14px', fontWeight: 700, color: 'var(--accent-gold)', verticalAlign: 'top' }}>
+                      <td style={{ padding: '18px 22px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '14px', fontWeight: 800, color: 'var(--color-gold-dark)', verticalAlign: 'top' }}>
                         ₹{total.toLocaleString('en-IN')}
                       </td>
                     </tr>
@@ -268,12 +271,12 @@ export const BOQExplorer: React.FC = () => {
             </table>
           </div>
 
-          {/* Bottom Fixed Total Banner */}
+          {/* Bottom Fixed Summary Banner */}
           <div
             style={{
               padding: '22px 28px',
-              background: 'rgba(9, 12, 18, 0.98)',
-              borderTop: '1px solid var(--border-medium)',
+              background: '#0B1F3A',
+              color: '#FAF7F2',
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
@@ -281,37 +284,36 @@ export const BOQExplorer: React.FC = () => {
               gap: '16px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div
                 style={{
                   width: '8px',
                   height: '8px',
                   borderRadius: '50%',
-                  background: 'var(--accent-cyan)',
-                  boxShadow: '0 0 10px var(--accent-cyan)',
+                  background: '#48D1CB',
+                  boxShadow: '0 0 10px #48D1CB',
                 }}
               />
-              <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+              <span style={{ fontSize: '13px', color: 'rgba(250, 247, 242, 0.85)' }}>
                 Showing {filteredItems.length} verified itemized specifications. All labor, transport & handling included.
               </span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-              <div style={{ textAlign: 'right' }}>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
-                  ESTIMATED FIXED TOTAL ({tier.toUpperCase()})
-                </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '24px',
-                    fontWeight: 800,
-                    color: 'var(--accent-cyan)',
-                    textShadow: '0 0 15px rgba(0, 210, 196, 0.3)',
-                  }}
-                >
-                  ₹{totalCalculated.toLocaleString('en-IN')}
-                </div>
+            <div style={{ textAlign: 'right' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--color-gold-light)', letterSpacing: '0.12em' }}>
+                ESTIMATED FIXED TOTAL ({tier.toUpperCase()})
+              </div>
+              <div
+                style={{
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: '30px',
+                  fontWeight: 600,
+                  color: '#48D1CB',
+                  lineHeight: 1.1,
+                  marginTop: '2px',
+                }}
+              >
+                ₹{totalCalculated.toLocaleString('en-IN')}
               </div>
             </div>
           </div>

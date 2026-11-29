@@ -32,58 +32,66 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
-        className="glass-card"
+        className="card-luxury"
         onClick={(e) => e.stopPropagation()}
         style={{
           maxWidth: '580px',
           width: '100%',
-          background: '#0E131C',
-          border: '1px solid rgba(0, 210, 196, 0.35)',
           borderRadius: '24px',
-          padding: '38px',
+          padding: '36px',
           position: 'relative',
-          maxHeight: '90vh',
+          maxHeight: '92vh',
           overflowY: 'auto',
-          boxShadow: '0 30px 80px rgba(0,0,0,0.8), 0 0 30px rgba(0, 210, 196, 0.12)',
+          borderTop: '3px solid var(--color-gold)',
+          boxShadow: 'var(--shadow-elevation)',
         }}
       >
         <button
           onClick={onClose}
           style={{
             position: 'absolute',
-            top: '20px',
-            right: '20px',
-            background: 'transparent',
-            border: 'none',
+            top: '18px',
+            right: '18px',
+            width: '36px',
+            height: '36px',
+            borderRadius: '50%',
+            background: 'var(--bg-secondary)',
+            border: '1px solid var(--border-light)',
             color: 'var(--text-secondary)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
             cursor: 'pointer',
           }}
+          aria-label="Close modal"
         >
-          <X size={20} />
+          <X size={18} />
         </button>
 
         {!submitted ? (
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '12px' }}>
               <div
                 style={{
-                  width: '42px',
-                  height: '42px',
-                  borderRadius: '12px',
-                  background: 'linear-gradient(135deg, #00D2C4 0%, #D4AF37 100%)',
-                  color: '#080B10',
+                  width: '46px',
+                  height: '46px',
+                  borderRadius: '14px',
+                  background: '#0B1F3A',
+                  border: '1.5px solid var(--color-gold)',
+                  color: 'var(--color-gold-light)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  flexShrink: 0,
                 }}
               >
-                <Calendar size={22} />
+                <Calendar size={20} />
               </div>
               <div>
-                <h3 style={{ fontSize: '22px', fontWeight: 600, color: '#FFF' }}>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '28px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.1 }}>
                   Book Site Consultation
                 </h3>
-                <p style={{ fontSize: '12px', color: 'var(--accent-cyan)' }}>
+                <p style={{ fontSize: '12.5px', color: 'var(--color-teal-dark)', fontWeight: 600, marginTop: '2px' }}>
                   On-site engineering inspection with 3D laser level assessment
                 </p>
               </div>
@@ -91,25 +99,26 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
 
             <div
               style={{
-                background: 'rgba(0, 210, 196, 0.08)',
-                border: '1px solid rgba(0, 210, 196, 0.25)',
-                borderRadius: '8px',
+                background: 'var(--color-teal-tint)',
+                border: '1px solid var(--border-teal)',
+                borderRadius: '12px',
                 padding: '12px 16px',
-                margin: '18px 0 22px',
+                margin: '16px 0 22px',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                fontSize: '12px',
+                fontSize: '12.5px',
                 color: 'var(--text-primary)',
+                fontWeight: 500,
               }}
             >
-              <ShieldCheck size={18} color="var(--accent-cyan)" />
+              <ShieldCheck size={18} color="var(--color-teal-dark)" style={{ flexShrink: 0 }} />
               <span>Includes zero-obligation laser site survey & sample itemized BOQ.</span>
             </div>
 
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
                   Full Name
                 </label>
                 <input
@@ -118,21 +127,13 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                   placeholder="e.g. Vikramaditya Mehta"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  style={{
-                    width: '100%',
-                    padding: '12px 14px',
-                    background: '#090C12',
-                    border: '1px solid rgba(0, 210, 196, 0.25)',
-                    borderRadius: '8px',
-                    color: '#FFF',
-                    fontSize: '13px',
-                  }}
+                  className="input-luxury"
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
                 <div>
-                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
                     Phone / WhatsApp
                   </label>
                   <input
@@ -141,20 +142,12 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     placeholder="+91 98200 XXXXX"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '12px 14px',
-                      background: '#090C12',
-                      border: '1px solid rgba(0, 210, 196, 0.25)',
-                      borderRadius: '8px',
-                      color: '#FFF',
-                      fontSize: '13px',
-                    }}
+                    className="input-luxury"
                   />
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
                     Site Location / Neighborhood
                   </label>
                   <input
@@ -163,22 +156,14 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     placeholder="e.g. Worli / Bandra West"
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '12px 14px',
-                      background: '#090C12',
-                      border: '1px solid rgba(0, 210, 196, 0.25)',
-                      borderRadius: '8px',
-                      color: '#FFF',
-                      fontSize: '13px',
-                    }}
+                    className="input-luxury"
                   />
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
                 <div>
-                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
                     Carpet Area (sq.ft)
                   </label>
                   <input
@@ -186,69 +171,45 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     placeholder="1800"
                     value={formData.carpetArea}
                     onChange={(e) => setFormData({ ...formData, carpetArea: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '12px 14px',
-                      background: '#090C12',
-                      border: '1px solid rgba(0, 210, 196, 0.25)',
-                      borderRadius: '8px',
-                      color: '#FFF',
-                      fontSize: '13px',
-                    }}
+                    className="input-luxury"
                   />
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
                     Preferred Date
                   </label>
                   <input
                     type="date"
                     value={formData.preferredDate}
                     onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '12px 14px',
-                      background: '#090C12',
-                      border: '1px solid rgba(0, 210, 196, 0.25)',
-                      borderRadius: '8px',
-                      color: '#FFF',
-                      fontSize: '13px',
-                    }}
+                    className="input-luxury"
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
-                  Specific Requirements / Existing Contractor Issues
+                <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: '5px' }}>
+                  Specific Requirements
                 </label>
                 <textarea
                   rows={2}
                   placeholder="Need complete civil demolition, BWP joinery, and 45-day move-in..."
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  style={{
-                    width: '100%',
-                    padding: '12px 14px',
-                    background: '#090C12',
-                    border: '1px solid rgba(0, 210, 196, 0.25)',
-                    borderRadius: '8px',
-                    color: '#FFF',
-                    fontSize: '13px',
-                    resize: 'none',
-                  }}
+                  className="input-luxury"
+                  style={{ resize: 'none' }}
                 />
               </div>
 
-              <button type="submit" className="btn-primary" style={{ padding: '15px', marginTop: '6px' }}>
+              <button type="submit" className="btn-primary" style={{ padding: '14px', marginTop: '6px' }}>
                 Confirm Site Consultation
               </button>
             </form>
 
-            <div style={{ marginTop: '16px', textAlign: 'center', fontSize: '12px', color: 'var(--text-muted)' }}>
+            <div style={{ marginTop: '18px', textAlign: 'center', fontSize: '12px', color: 'var(--text-muted)' }}>
               Or speak immediately with our Lead Site Contractor:{' '}
-              <a href="tel:+919820144820" style={{ color: 'var(--accent-cyan)', textDecoration: 'none', fontWeight: 700 }}>
+              <a href="tel:+919820144820" style={{ color: 'var(--color-teal-dark)', textDecoration: 'none', fontWeight: 700 }}>
                 +91 98201 44820
               </a>
             </div>
@@ -257,27 +218,26 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
           <div style={{ textAlign: 'center', padding: '30px 10px' }}>
             <div
               style={{
-                width: '64px',
-                height: '64px',
+                width: '66px',
+                height: '66px',
                 borderRadius: '50%',
-                background: 'rgba(0, 210, 196, 0.15)',
-                border: '1px solid var(--accent-cyan)',
+                background: 'var(--color-teal-tint)',
+                border: '1.5px solid var(--color-teal)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: 'var(--accent-cyan)',
-                margin: '0 auto 16px',
-                boxShadow: '0 0 25px rgba(0, 210, 196, 0.4)',
+                color: 'var(--color-teal-dark)',
+                margin: '0 auto 18px',
               }}
             >
-              <CheckCircle2 size={36} />
+              <CheckCircle2 size={34} />
             </div>
 
-            <h3 style={{ fontSize: '24px', fontWeight: 600, color: '#FFF', marginBottom: '8px' }}>
+            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '28px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>
               Site Visit Confirmed!
             </h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '14px', maxWidth: '440px', margin: '0 auto' }}>
-              Thank you {formData.name}. Our Senior Project Engineer will arrive with our laser survey kit for your property at {formData.location}.
+            <p style={{ color: 'var(--text-secondary)', fontSize: '14px', maxWidth: '430px', margin: '0 auto', lineHeight: 1.65 }}>
+              Thank you <b>{formData.name}</b>. Our Senior Project Engineer will arrive with our laser survey kit for your property at <b>{formData.location}</b>.
             </p>
           </div>
         )}

@@ -7,9 +7,8 @@ export const MaterialAnatomy: React.FC = () => {
   const [selectedHotspot, setSelectedHotspot] = useState<AnatomyHotspot>(ANATOMY_HOTSPOTS[0]);
 
   return (
-    <section id="anatomy" style={{ padding: '80px 0', background: 'rgba(14, 19, 28, 0.65)', width: '100%' }}>
+    <section id="anatomy" style={{ padding: '88px 0', background: 'var(--bg-primary)', width: '100%' }}>
       <div className="container">
-        {/* Section Header */}
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
           <div className="section-badge">
             <Cpu size={13} />
@@ -19,8 +18,7 @@ export const MaterialAnatomy: React.FC = () => {
             The "Material Anatomy" Visual Inspector
           </h2>
           <p className="section-subtitle" style={{ margin: '14px auto 0' }}>
-            Unorganized carpenters hide substandard particle board and peeling 0.8mm tape behind fancy veneers.
-            Click the interactive hotspots on our calibrated carcass cutaway to inspect the institutional engineering inside.
+            Unorganized carpenters hide particle board and 0.8mm tape behind fancy veneers. Tap the interactive hotspots on our calibrated carcass cutaway to inspect every engineered layer.
           </p>
         </div>
 
@@ -28,19 +26,19 @@ export const MaterialAnatomy: React.FC = () => {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-            gap: '36px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+            gap: '32px',
             alignItems: 'center',
           }}
         >
-          {/* Left: Cutaway Image with Clickable Hotspots */}
+          {/* Left: Cutaway Image with Hotspots */}
           <div
+            className="card-luxury"
             style={{
               position: 'relative',
               borderRadius: '24px',
               overflow: 'hidden',
-              border: '1px solid rgba(0, 210, 196, 0.3)',
-              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.7), 0 0 25px rgba(0, 210, 196, 0.1)',
+              border: '1px solid var(--border-medium)',
               aspectRatio: '16 / 10',
             }}
           >
@@ -50,17 +48,15 @@ export const MaterialAnatomy: React.FC = () => {
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
 
-            {/* Dark gradient overlay for readability */}
             <div
               style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'linear-gradient(to top, rgba(9, 12, 18, 0.6) 0%, transparent 60%)',
+                background: 'linear-gradient(to top, rgba(11, 31, 58, 0.55) 0%, transparent 55%)',
                 pointerEvents: 'none',
               }}
             />
 
-            {/* Hotspots */}
             {ANATOMY_HOTSPOTS.map((hotspot) => {
               const isActive = selectedHotspot.id === hotspot.id;
               return (
@@ -77,22 +73,22 @@ export const MaterialAnatomy: React.FC = () => {
               );
             })}
 
-            {/* Instruction pill at bottom */}
             <div
               style={{
                 position: 'absolute',
                 bottom: '16px',
                 left: '50%',
                 transform: 'translateX(-50%)',
-                background: 'rgba(9, 12, 18, 0.9)',
+                background: 'rgba(250, 247, 242, 0.94)',
                 backdropFilter: 'blur(10px)',
-                padding: '6px 18px',
+                padding: '7px 18px',
                 borderRadius: '9999px',
                 fontFamily: 'var(--font-mono)',
-                fontSize: '11px',
-                color: 'var(--accent-cyan)',
-                border: '1px solid rgba(0, 210, 196, 0.4)',
-                boxShadow: '0 0 15px rgba(0, 210, 196, 0.2)',
+                fontSize: '10.5px',
+                fontWeight: 700,
+                color: '#0B1F3A',
+                border: '1px solid rgba(201, 166, 107, 0.45)',
+                boxShadow: '0 6px 20px rgba(11, 31, 58, 0.2)',
                 whiteSpace: 'nowrap',
                 pointerEvents: 'none',
               }}
@@ -101,27 +97,26 @@ export const MaterialAnatomy: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Technical Inspector Deep Dive Card */}
+          {/* Right: Technical Inspector Dossier Card */}
           <div
-            className="glass-card"
+            className="card-luxury"
             style={{
-              padding: '36px',
-              background: 'var(--bg-surface)',
-              border: '1px solid rgba(0, 210, 196, 0.25)',
+              padding: '34px',
+              borderTop: '3px solid var(--color-teal)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
               <div
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '11px',
-                  color: 'var(--accent-cyan)',
-                  letterSpacing: '0.15em',
+                  fontSize: '10.5px',
+                  color: 'var(--color-teal-dark)',
+                  letterSpacing: '0.14em',
                   textTransform: 'uppercase',
                   fontWeight: 700,
                 }}
               >
-                LAYER SPECIFICATION ID: {selectedHotspot.id.toUpperCase()}
+                LAYER SPEC ID: {selectedHotspot.id.toUpperCase()}
               </div>
 
               <div
@@ -130,16 +125,16 @@ export const MaterialAnatomy: React.FC = () => {
                   alignItems: 'center',
                   gap: '6px',
                   padding: '4px 12px',
-                  borderRadius: '6px',
-                  background: 'rgba(0, 210, 196, 0.12)',
-                  border: '1px solid rgba(0, 210, 196, 0.3)',
-                  color: 'var(--accent-cyan)',
-                  fontSize: '11px',
+                  borderRadius: '9999px',
+                  background: 'var(--color-teal-tint)',
+                  border: '1px solid var(--border-teal)',
+                  color: 'var(--color-teal-dark)',
+                  fontSize: '10.5px',
                   fontFamily: 'var(--font-mono)',
-                  fontWeight: 600,
+                  fontWeight: 700,
                 }}
               >
-                <ShieldCheck size={14} />
+                <ShieldCheck size={13} />
                 LAB TESTED
               </div>
             </div>
@@ -147,50 +142,51 @@ export const MaterialAnatomy: React.FC = () => {
             <h3
               style={{
                 fontFamily: 'var(--font-serif)',
-                fontSize: '26px',
-                color: '#FFF',
+                fontSize: '30px',
+                color: 'var(--text-primary)',
                 marginBottom: '10px',
-                fontWeight: 500,
+                fontWeight: 600,
+                lineHeight: 1.15,
               }}
             >
               {selectedHotspot.title}
             </h3>
 
-            <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6, marginBottom: '20px' }}>
+            <p style={{ color: 'var(--text-body)', fontSize: '14px', lineHeight: 1.65, marginBottom: '22px' }}>
               {selectedHotspot.technicalSpec}
             </p>
 
             {/* Spec breakdown box */}
             <div
               style={{
-                background: 'rgba(9, 12, 18, 0.7)',
-                borderRadius: '12px',
+                background: 'var(--bg-secondary)',
+                borderRadius: '14px',
                 padding: '16px 20px',
                 border: '1px solid var(--border-light)',
-                marginBottom: '20px',
+                marginBottom: '18px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '10px',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Authorized OEM Partner:</span>
-                <span style={{ fontWeight: 700, color: 'var(--accent-gold)' }}>{selectedHotspot.oemBrand}</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', gap: '12px', flexWrap: 'wrap' }}>
+                <span style={{ color: 'var(--text-secondary)' }}>Authorized OEM Partner</span>
+                <span style={{ fontWeight: 700, color: 'var(--color-gold-dark)' }}>{selectedHotspot.oemBrand}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Testing Rigor:</span>
-                <span style={{ color: 'var(--accent-cyan)', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', gap: '12px', flexWrap: 'wrap' }}>
+                <span style={{ color: 'var(--text-secondary)' }}>Testing Rigor</span>
+                <span style={{ color: 'var(--color-teal-dark)', fontFamily: 'var(--font-mono)', fontSize: '11.5px', fontWeight: 700 }}>
                   {selectedHotspot.testingStandard}
                 </span>
               </div>
             </div>
 
-            {/* Contractor Failure Contrast Callout */}
+            {/* Carpenter Failure Contrast Callout */}
             <div
               style={{
-                background: 'rgba(239, 68, 68, 0.08)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                borderRadius: '12px',
+                background: 'rgba(220, 38, 38, 0.05)',
+                border: '1px solid rgba(220, 38, 38, 0.2)',
+                borderRadius: '14px',
                 padding: '16px 20px',
                 marginBottom: '24px',
               }}
@@ -200,42 +196,45 @@ export const MaterialAnatomy: React.FC = () => {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  color: '#FF6B6B',
-                  fontWeight: 600,
+                  color: '#DC2626',
+                  fontWeight: 700,
                   fontSize: '13px',
                   marginBottom: '4px',
                 }}
               >
                 <AlertTriangle size={15} />
-                <span>The Carpenter Failure Risk:</span>
+                <span>The Carpenter Failure Risk</span>
               </div>
-              <p style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.85)', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '12.5px', color: 'var(--text-body)', lineHeight: 1.55 }}>
                 {selectedHotspot.failureRiskWithoutThis}
               </p>
             </div>
 
             {/* Hotspot Selector Switchers */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {ANATOMY_HOTSPOTS.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => setSelectedHotspot(item)}
-                  style={{
-                    padding: '8px 14px',
-                    borderRadius: '9999px',
-                    border: '1px solid',
-                    borderColor: selectedHotspot.id === item.id ? 'var(--accent-cyan)' : 'var(--border-light)',
-                    background: selectedHotspot.id === item.id ? 'rgba(0, 210, 196, 0.18)' : 'rgba(255, 255, 255, 0.03)',
-                    color: selectedHotspot.id === item.id ? 'var(--accent-cyan)' : 'var(--text-secondary)',
-                    fontWeight: selectedHotspot.id === item.id ? 700 : 500,
-                    fontSize: '12px',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s',
-                  }}
-                >
-                  {item.title.split(' ')[0]} {item.title.split(' ')[1]}
-                </button>
-              ))}
+              {ANATOMY_HOTSPOTS.map((item) => {
+                const active = selectedHotspot.id === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setSelectedHotspot(item)}
+                    style={{
+                      padding: '8px 15px',
+                      borderRadius: '9999px',
+                      border: '1px solid',
+                      borderColor: active ? 'var(--color-teal)' : 'var(--border-medium)',
+                      background: active ? 'var(--color-teal)' : 'var(--bg-primary)',
+                      color: active ? '#FFFFFF' : 'var(--text-body)',
+                      fontWeight: active ? 700 : 600,
+                      fontSize: '12px',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s',
+                    }}
+                  >
+                    {item.title.split(' ').slice(0, 2).join(' ')}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
